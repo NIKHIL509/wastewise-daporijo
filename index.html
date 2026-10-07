@@ -66,6 +66,15 @@
   input[type=range] { flex: 1; accent-color: var(--soil); }
   .slider-val { min-width: 46px; text-align: right; font-weight: 700; color: var(--soil-dark); font-size: 16px; }
 
+  .checks { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+  .checks label { display: flex; align-items: center; gap: 6px; font-weight: 500; font-size: 13px; margin: 0; padding: 7px 11px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); cursor: pointer; }
+  .checks input { width: auto; margin: 0; accent-color: var(--soil); }
+  .checks label:has(input:checked) { border-color: var(--soil); background: #E8EFE9; color: var(--soil-dark); }
+  input[type=tel] { width: 100%; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 15px; font-family: inherit; background: var(--paper); color: var(--ink); }
+  details.optional { border: 1.5px dashed var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 4px; }
+  details.optional summary { cursor: pointer; font-weight: 700; font-size: 13px; color: var(--soil-dark); }
+  .mk-saved { font-size: 13px; color: var(--ink-soft); margin-top: 8px; text-align: center; }
+
   button.submit {
     width: 100%; padding: 15px; border: none; border-radius: 12px; background: var(--soil);
     color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
@@ -211,6 +220,7 @@
   <nav id="nav">
     <button data-view="dashboard" class="active">Dashboard</button>
     <button data-view="household">Household Survey</button>
+    <button data-view="market">Market Survey</button>
     <button data-view="audit">Waste Audit</button>
     <button data-view="interview">Interview</button>
     <button data-view="hostel">Hostel Log</button>
@@ -262,6 +272,21 @@
       <h2>Why Households Don't Segregate</h2>
       <div id="barrierBreakdown"></div>
       <p class="empty" id="barrierEmpty" style="display:none;">No data yet — logged once households reporting "No" to segregation come in.</p>
+    </div>
+
+    <div class="card">
+      <h2>Market Survey — Shops</h2>
+      <div class="stat-grid">
+        <div class="stat"><div class="label">Shops surveyed</div><div class="value" id="mk-n">–</div></div>
+        <div class="stat"><div class="label">Segregate fully or partly</div><div class="value" id="mk-seg">–</div></div>
+        <div class="stat"><div class="label">Use UD&amp;PA collection</div><div class="value" id="mk-ud">–</div></div>
+        <div class="stat"><div class="label">Burn or dump waste</div><div class="value" id="mk-burn">–</div></div>
+      </div>
+      <p class="hint" style="margin:6px 0 8px;"><b>Segregation</b></p><div id="mkSegBars"></div>
+      <p class="hint" style="margin:14px 0 8px;"><b>Where the waste goes</b> (a shop can use more than one)</p><div id="mkDispBars"></div>
+      <p class="hint" style="margin:14px 0 8px;"><b>Collection frequency</b></p><div id="mkCollBars"></div>
+      <p class="hint" style="margin:14px 0 8px;"><b>Shop types</b></p><div id="mkTypeBars"></div>
+      <p class="empty" id="mkEmpty" style="display:none;">No market survey entries yet.</p>
     </div>
 
     <div class="card sentence-card">
@@ -348,6 +373,130 @@
   </section>
 
   <!-- WASTE AUDIT -->
+  <!-- MARKET SURVEY -->
+  <section id="view-market" class="view">
+    <form id="form-market">
+      <div class="card">
+        <h2>Market Survey — Shop Entry</h2>
+        <p class="hint" style="margin-bottom:12px;">One entry per shop. Date, surveyor, market and ward stay filled in after you save, so you can go straight to the next shop.</p>
+        <div class="row2">
+          <div class="field"><label>Date</label><input type="date" name="date" required></div>
+          <div class="field"><label>Surveyor</label><input type="text" name="surveyor" required></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Market</label>
+            <select name="market" required><option value="New Market">New Market</option><option value="Gandhi Market">Gandhi Market</option><option value="Golden Market">Golden Market</option><option value="Other / unsure">Other / unsure</option></select>
+          </div>
+          <div class="field"><label>Ward / zone (optional)</label><input type="text" name="wardZone"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>The Shop</h2>
+        <div class="field"><label>Establishment / shop name</label><input type="text" name="establishment" required></div>
+        <div class="field"><label>Landmark / location</label><input type="text" name="landmark" placeholder="e.g. opposite SBI service point"></div>
+        <div class="row2">
+          <div class="field"><label>Category (as you'd call it)</label><input type="text" name="category" id="mkCategory" list="mkCategoryList" required placeholder="e.g. Grocery"></div>
+          <div class="field"><label>Shop type</label>
+            <select name="shopType" id="mkShopType" required>
+              <option value="">Choose…</option>
+              <option>Grocery &amp; general</option><option>Food &amp; restaurant</option><option>Meat, fish &amp; vegetables</option>
+              <option>Clothing &amp; footwear</option><option>Electronics &amp; mobile</option><option>Hardware, auto &amp; metal</option>
+              <option>Personal care &amp; beauty</option><option>Medical &amp; pharmacy</option><option>Other retail &amp; services</option>
+            </select>
+          </div>
+        </div>
+        <datalist id="mkCategoryList"><option>Grocery</option><option>Restaurant</option><option>Hotel</option><option>Clothes</option><option>Shoes</option><option>Electronics</option><option>Mobile store</option><option>Hardware</option><option>Cosmetics</option><option>Salon</option><option>Meat shop</option><option>Vegetables</option><option>Paan shop</option><option>Medical</option><option>Bakery</option><option>Tailor</option></datalist>
+        <div class="row2">
+          <div class="field"><label>Scale / size</label>
+            <select name="size"><option value="">–</option><option value="S">Small</option><option value="M">Medium</option><option value="B">Big</option></select>
+          </div>
+          <div class="field"><label>Phone (optional)</label><input type="tel" name="phone" inputmode="tel"><p class="hint" style="margin-top:4px;">Saved to the database only — never shown on the dashboard.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Waste</h2>
+        <div class="field"><label>Waste band (estimated per day)</label>
+          <select name="wasteBand">
+            <option value="U">Unknown / not recorded</option>
+            <option value="1">Band 1 — under 5 kg</option><option value="2">Band 2 — 5 to 10 kg</option><option value="3">Band 3 — 10 to 25 kg</option>
+            <option value="4">Band 4 — 25 to 50 kg</option><option value="5">Band 5 — 50 to 100 kg</option><option value="6">Band 6 — over 100 kg</option>
+          </select>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Quantity written (optional)</label><input type="text" name="wasteQuantity" placeholder="e.g. 2 kg"></div>
+          <div class="field"><label>Over what period</label><input type="text" name="quantityPeriod" placeholder="e.g. 1 day, 1 week"></div>
+        </div>
+        <div class="field"><label>Main waste (tick all that apply)</label>
+          <div class="checks"><label><input type="checkbox" name="mainWaste" value="Wet"> Wet</label><label><input type="checkbox" name="mainWaste" value="Plastic"> Plastic</label><label><input type="checkbox" name="mainWaste" value="Paper/cardboard"> Paper/cardboard</label><label><input type="checkbox" name="mainWaste" value="Carton"> Carton</label><label><input type="checkbox" name="mainWaste" value="Glass"> Glass</label><label><input type="checkbox" name="mainWaste" value="Metal"> Metal</label><label><input type="checkbox" name="mainWaste" value="Textile"> Textile</label><label><input type="checkbox" name="mainWaste" value="Hair"> Hair</label><label><input type="checkbox" name="mainWaste" value="Mixed"> Mixed</label><label><input type="checkbox" name="mainWaste" value="Other"> Other</label></div>
+        </div>
+        <div class="field"><label>Do they segregate?</label>
+          <select name="segregation" required><option value="">Choose…</option><option>Fully</option><option>Partly</option><option>No</option></select>
+        </div>
+        <div class="field"><label>Where does the waste go? (tick all that apply)</label>
+          <div class="checks"><label><input type="checkbox" name="disposal" value="UD&amp;PA"> UD&amp;PA</label><label><input type="checkbox" name="disposal" value="Private"> Private</label><label><input type="checkbox" name="disposal" value="Kabadi"> Kabadi</label><label><input type="checkbox" name="disposal" value="Compost"> Compost</label><label><input type="checkbox" name="disposal" value="Animal feed"> Animal feed</label><label><input type="checkbox" name="disposal" value="Open dump"> Open dump</label><label><input type="checkbox" name="disposal" value="Burning"> Burning</label><label><input type="checkbox" name="disposal" value="River/drain"> River/drain</label><label><input type="checkbox" name="disposal" value="Taken home"> Taken home</label><label><input type="checkbox" name="disposal" value="Other"> Other</label></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Collection</label>
+            <select name="collection" required><option value="">Choose…</option><option>Daily</option><option>Alternate days</option><option>Weekly</option><option>Monthly</option><option>Irregular</option><option>None</option></select>
+          </div>
+          <div class="field"><label>Access for a vehicle</label>
+            <select name="access"><option value="">–</option><option>Easy</option><option>Moderate</option><option>Difficult</option></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Staff (number)</label><input type="number" min="0" step="1" name="staff"></div>
+          <div class="field"><label>Storage</label><input type="text" name="storage" placeholder="e.g. bin, sack, open"></div>
+        </div>
+        <div class="field"><label>Collection point</label><input type="text" name="collectionPoint" placeholder="Where is the waste picked up from?"></div>
+        <div class="field"><label>Remarks</label><textarea name="remarks"></textarea></div>
+      </div>
+
+      <div class="card">
+        <h2>Location and Photo (optional)</h2>
+        <div class="field">
+          <button type="button" class="submit" id="marketGpsBtn" style="background:#8C6D3F;">Capture GPS location</button>
+          <p class="hint" id="marketGpsStatus">Not captured yet.</p>
+          <div class="row2" style="margin-top:8px;">
+            <div class="field"><label>Latitude</label><input type="number" step="0.000001" name="lat" id="marketLatInput" readonly></div>
+            <div class="field"><label>Longitude</label><input type="number" step="0.000001" name="lng" id="marketLngInput" readonly></div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Shop photo</label>
+          <input type="file" accept="image/*" capture="environment" id="marketPhotoInput">
+          <p class="hint" id="marketPhotoStatus" style="margin-top:8px;">No photo selected.</p>
+          <img id="marketPhotoPreview" style="display:none; max-width:100%; border-radius:10px; margin-top:10px; border:1px solid var(--line);">
+        </div>
+      </div>
+
+      <div class="card">
+        <details class="optional">
+          <summary>Weighed sample (only for shops you weigh)</summary>
+          <p class="hint" style="margin:10px 0;">Leave empty for ordinary survey entries. Fill in only when you physically weigh and sort this shop's waste.</p>
+          <div class="field"><label>Total weight (kg)</label><input type="number" step="0.1" min="0" name="totalKg"></div>
+          <div class="row2">
+            <div class="field"><label>Organic / wet (kg)</label><input type="number" step="0.1" min="0" name="organicKg"></div>
+            <div class="field"><label>Plastic (kg)</label><input type="number" step="0.1" min="0" name="plasticKg"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label>Paper / cardboard (kg)</label><input type="number" step="0.1" min="0" name="paperKg"></div>
+            <div class="field"><label>Glass (kg)</label><input type="number" step="0.1" min="0" name="glassKg"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label>Metal (kg)</label><input type="number" step="0.1" min="0" name="metalKg"></div>
+            <div class="field"><label>Other (kg)</label><input type="number" step="0.1" min="0" name="otherKg"></div>
+          </div>
+        </details>
+      </div>
+
+      <button class="submit" type="submit">Save shop and add next</button>
+      <div class="status" id="status-market"></div>
+      <p class="mk-saved" id="mkSavedCount"></p>
+    </form>
+  </section>
+
   <section id="view-audit" class="view">
     <form id="form-audit">
       <div class="card">
@@ -570,10 +719,10 @@
       <p class="hint" style="margin-bottom:10px;">Pins show each site's most recent status. Tap a pin for its photo and full history.</p>
       <div id="dumpMapContainer" style="height:420px; border-radius:12px; overflow:hidden; border:1px solid var(--line);"></div>
       <div style="display:flex; gap:14px; margin-top:10px; flex-wrap:wrap; font-size:12px; color:var(--ink-soft);">
-        <span><span style="color:#E08E2B;">●</span> N = New/Active</span>
-        <span><span style="color:#C0392B;">●</span> I = Increased</span>
-        <span><span style="color:#D4AC0D;">●</span> R = Reduced</span>
-        <span><span style="color:#27AE60;">●</span> C = Cleared</span>
+        <span>● New/Active</span>
+        <span>● Increased</span>
+        <span>● Reduced</span>
+        <span>● Cleared</span>
       </div>
     </div>
     <div class="card">
@@ -586,33 +735,16 @@
       <h2>Site History — <span id="historySiteId"></span></h2>
       <div id="siteHistoryList"></div>
     </div>
-   <div class="card">
-  <h2>Plan a Revisit Route</h2>
-  <p class="hint" style="margin-bottom:10px;">Round trip from VPS. Stop order is a nearest-neighbor estimate, not a guaranteed-shortest solution — the drawn path itself follows real roads.</p>
-  <div class="row2" style="margin-bottom:12px;">
-    <div class="field" style="margin-bottom:0;">
-      <label>Mode of transport</label>
-      <select id="routeProfileSelect">
-        <option value="foot-walking">Walking</option>
-        <option value="driving-car">Car</option>
-      </select>
+    <div class="card">
+      <h2>Plan a Revisit Route</h2>
+      <p class="hint" style="margin-bottom:10px;">Round trip from VPS, visiting every site not yet marked Cleared. Stop order is a nearest-neighbor estimate, not a guaranteed-shortest solution — the drawn path itself follows real roads.</p>
+      <button class="submit" type="button" id="planRouteBtn" style="background:#8C6D3F;">Plan Route</button>
+      <p class="hint" id="routeStatus" style="margin-top:10px; display:none;"></p>
+      <div id="routeSummaryCard" style="display:none; margin-top:12px; padding:14px; border-radius:10px; background:var(--paper); border:1px solid var(--line);">
+        <p style="font-weight:700; margin:0 0 6px;" id="routeStopsLine"></p>
+        <p style="margin:0; font-size:13px; color:var(--ink-soft);" id="routeDistanceLine"></p>
+      </div>
     </div>
-    <div class="field" style="margin-bottom:0;">
-      <label>Sites to visit</label>
-      <select id="routeSiteModeSelect">
-        <option value="all">All active sites</option>
-        <option value="choose">Choose sites</option>
-      </select>
-    </div>
-  </div>
-  <div id="routeSiteChecklist" style="display:none; margin-bottom:12px; max-height:220px; overflow-y:auto; border:1px solid var(--line); border-radius:10px; padding:10px 12px;"></div>
-  <button class="submit" type="button" id="planRouteBtn" style="background:#8C6D3F;">Plan Route</button>
-  <p class="hint" id="routeStatus" style="margin-top:10px; display:none;"></p>
-  <div id="routeSummaryCard" style="display:none; margin-top:12px; padding:14px; border-radius:10px; background:var(--paper); border:1px solid var(--line);">
-    <p style="font-weight:700; margin:0 0 6px;" id="routeStopsLine"></p>
-    <p style="margin:0; font-size:13px; color:var(--ink-soft);" id="routeDistanceLine"></p><div id="routeNavLinks" style="display:flex; flex-direction:column; gap:8px; margin-top:12px;"></div>
-  </div>
-</div>
   </section>
 
   <!-- IDENTIFY WASTE (Citizen + Municipal) -->
@@ -663,7 +795,7 @@
   // Google Maps JavaScript API key
   const GOOGLE_MAPS_API_KEY = "AIzaSyCNQpMzAw6znLrpz8mVjxaVXCLrUGppgMw";
   // Default map center — approximate Daporijo town center; adjust if needed
-  const DEFAULT_MAP_CENTER = { lat: 27.992972, lng: 94.218139 };
+  const DEFAULT_MAP_CENTER = { lat: 27.983, lng: 94.233 };
 
   // ---------- Splash screen ----------
   // The Municipal role passcode is checked server-side against the
@@ -1018,6 +1150,107 @@
   // ---------- Waste Audit: GPS capture ----------
   wireGpsButton('auditGpsBtn', 'auditGpsStatus', 'auditLatInput', 'auditLngInput');
 
+  // ---------- Market Survey ----------
+  wireGpsButton('marketGpsBtn', 'marketGpsStatus', 'marketLatInput', 'marketLngInput');
+
+  let marketPhotoBase64 = '';
+  document.getElementById('marketPhotoInput').addEventListener('change', () => {
+    const input = document.getElementById('marketPhotoInput');
+    const status = document.getElementById('marketPhotoStatus');
+    const preview = document.getElementById('marketPhotoPreview');
+    const file = input.files[0];
+    if (!file) { marketPhotoBase64 = ''; status.textContent = 'No photo selected.'; preview.style.display = 'none'; return; }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 1000 / img.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width * scale; canvas.height = img.height * scale;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        marketPhotoBase64 = canvas.toDataURL('image/jpeg', 0.6);
+        preview.src = marketPhotoBase64; preview.style.display = 'block';
+        status.textContent = 'Photo ready — saved with this shop.';
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Suggest the shop type from the category the surveyor types (they can still change it)
+  const MK_TYPE_RULES = [
+    ['Medical & pharmacy', /medical|pharm|drug|medicine/],
+    ['Meat, fish & vegetables', /meat|chicken|fish|veg/],
+    ['Food & restaurant', /hotel|restau|resturant|dhaba|food|bakery|cake|paan|pan\b|wine/],
+    ['Grocery & general', /groc|general|water|utensil|g\/s/],
+    ['Clothing & footwear', /cloth|shoe|garment|tailor|wool|cotton|bag|ornam/],
+    ['Electronics & mobile', /electr|mobile|cyber|clock/],
+    ['Hardware, auto & metal', /hardware|metal|garage|auto|motor|tiles|furniture|petrol|machete/],
+    ['Personal care & beauty', /saloon|salon|parlour|cosmetic|barber|haircut|beauty/],
+  ];
+  document.getElementById('mkCategory').addEventListener('input', (e) => {
+    const sel = document.getElementById('mkShopType');
+    if (sel.dataset.manual === '1') return;
+    const v = e.target.value.toLowerCase();
+    const hit = MK_TYPE_RULES.find(([, re]) => re.test(v));
+    sel.value = hit ? hit[0] : '';
+  });
+  document.getElementById('mkShopType').addEventListener('change', (e) => { e.target.dataset.manual = '1'; });
+
+  let mkSavedCount = 0;
+  document.getElementById('form-market').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const status = document.getElementById('status-market');
+    if (WEB_APP_URL.includes('PASTE_YOUR')) {
+      status.className = 'status err';
+      status.textContent = 'Setup needed: paste the Apps Script deployment URL into index.html.';
+      return;
+    }
+    const fd = new FormData(form);
+    const disposal = fd.getAll('disposal');
+    if (disposal.length === 0) {
+      status.className = 'status err';
+      status.textContent = 'Tick at least one option under "Where does the waste go?" (use Other if none fit).';
+      return;
+    }
+    const payload = { type: 'market' };
+    fd.forEach((v, k) => { if (k !== 'mainWaste' && k !== 'disposal') payload[k] = v; });
+    payload.mainWaste = fd.getAll('mainWaste').join('; ');
+    payload.disposal = disposal.join('; ');
+    payload.photoBase64 = marketPhotoBase64;
+
+    const btn = form.querySelector('button[type="submit"]');
+    const originalText = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Saving...';
+    try {
+      await fetch(WEB_APP_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+      });
+      status.className = 'status ok';
+      status.textContent = 'Saved. Ready for the next shop.';
+      mkSavedCount++;
+      document.getElementById('mkSavedCount').textContent = mkSavedCount + ' shop' + (mkSavedCount === 1 ? '' : 's') + ' saved in this session';
+      // keep date / surveyor / market / ward for the next shop, clear everything else
+      const keep = { date: form.date.value, surveyor: form.surveyor.value, market: form.market.value, wardZone: form.wardZone.value };
+      form.reset();
+      form.date.value = keep.date; form.surveyor.value = keep.surveyor; form.market.value = keep.market; form.wardZone.value = keep.wardZone;
+      document.getElementById('mkShopType').dataset.manual = '';
+      marketPhotoBase64 = '';
+      document.getElementById('marketPhotoPreview').style.display = 'none';
+      document.getElementById('marketPhotoStatus').textContent = 'No photo selected.';
+      document.getElementById('marketGpsStatus').textContent = 'Not captured yet.';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      status.className = 'status err';
+      status.textContent = 'Could not save — check your connection and try again. Nothing was cleared.';
+    } finally {
+      btn.disabled = false; btn.textContent = originalText;
+    }
+  });
+
   // ---------- Dump Site: photo capture + client-side compression ----------
   let currentPhotoBase64 = '';
   const dumpPhotoInput = document.getElementById('dumpPhotoInput');
@@ -1309,13 +1542,12 @@
     });
   }
 
-  // ---------- Plan a Revisit Route (OpenRouteService via Apps Script) ----------
-  // The ORS key now lives in Code.gs (server-side), not in this file.
-  // Only the route line comes from ORS; the map is the same Google Map above.
-  const VPS_COORDS = { lat: 27.992972, lng: 94.218139 }; // VPS main gate (27°59'34.7"N 94°13'05.3"E)
-  const ROUTE_PROFILE_LABELS = { 'foot-walking': 'walking', 'driving-car': 'by car' };
+  // ---------- Plan a Revisit Route (OpenRouteService — free, no billing account) ----------
+  // Uses the same live Google Map already loaded above; only the route line
+  // itself comes from OpenRouteService's free routing, not Google's Directions API.
+  const ORS_API_KEY = "eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6IjJhMzI5ZDE3YzI4NTQ1YjQ5NTY4NDI4YjZmNzg5ZjZhIiwiaCI6Im11cm11cjY0In0=";
+  const VPS_COORDS = { lat: 27.983, lng: 94.233 }; // adjust to VPS's exact coordinates if known
   let routePolyline = null;
-  let routeVpsMarker = null;
 
   function haversineKm(a, b) {
     const R = 6371;
@@ -1325,7 +1557,7 @@
     return 2 * R * Math.asin(Math.sqrt(s));
   }
   // Nearest-neighbor stop ordering — a fast, reasonable heuristic, not a
-  // guaranteed-shortest solution.
+  // guaranteed-shortest solution. Good enough for a handful of daily stops.
   function nearestNeighborOrder(start, points) {
     const remaining = points.slice();
     const order = [];
@@ -1343,174 +1575,73 @@
     return order;
   }
 
-  function getActiveSites() {
-    return Object.entries(siteMarkers)
-      .filter(([, e]) => e.latest.Status !== 'Cleared')
-      .map(([siteId, e]) => ({
-        siteId,
-        status: e.latest.Status,
-        lat: e.marker.getPosition().lat(),
-        lng: e.marker.getPosition().lng(),
-      }));
-  }
-
-  // ---- "Choose sites" checklist ----
-  const routeSiteModeSelect = document.getElementById('routeSiteModeSelect');
-  const routeSiteChecklist = document.getElementById('routeSiteChecklist');
-
-  function renderRouteChecklist() {
-    const previouslyChecked = new Set(
-      [...routeSiteChecklist.querySelectorAll('input[type=checkbox]:checked')].map(cb => cb.value)
-    );
-    const firstRender = !routeSiteChecklist.dataset.rendered;
-    const active = getActiveSites().sort((a, b) => a.siteId.localeCompare(b.siteId));
-    if (!active.length) {
-      routeSiteChecklist.innerHTML = '<p class="empty" style="margin:0;">No active sites yet — wait for the pins to load on the map above.</p>';
-      return;
-    }
-    const btnStyle = 'background:none; border:1.5px solid var(--line); border-radius:8px; padding:5px 10px; font-size:12px; font-weight:700; color:var(--soil); cursor:pointer;';
-    routeSiteChecklist.innerHTML =
-      `<div style="display:flex; gap:8px; margin-bottom:10px;">
-         <button type="button" data-act="all" style="${btnStyle}">Select all</button>
-         <button type="button" data-act="none" style="${btnStyle}">Clear</button>
-       </div>` +
-      active.map(s => {
-        const checked = firstRender || previouslyChecked.has(s.siteId) ? 'checked' : '';
-        const color = STATUS_COLORS[s.status] || '#666666';
-        return `<label style="display:flex; align-items:center; gap:8px; font-size:13px; margin:0 0 8px; cursor:pointer;">
-          <input type="checkbox" value="${s.siteId}" ${checked}>
-          <span>${s.siteId}</span>
-          <span style="font-size:11px; color:${color};">${s.status}</span>
-        </label>`;
-      }).join('');
-    routeSiteChecklist.dataset.rendered = '1';
-  }
-
-  routeSiteChecklist.addEventListener('click', (e) => {
-    const act = e.target.dataset && e.target.dataset.act;
-    if (!act) return;
-    routeSiteChecklist.querySelectorAll('input[type=checkbox]').forEach(cb => { cb.checked = act === 'all'; });
-  });
-
-  routeSiteModeSelect.addEventListener('change', () => {
-    const choose = routeSiteModeSelect.value === 'choose';
-    routeSiteChecklist.style.display = choose ? 'block' : 'none';
-    if (choose) renderRouteChecklist();
-  });
-
-  // Rebuild the checklist whenever the map's site list refreshes (new data loaded)
-  new MutationObserver(() => {
-    if (routeSiteModeSelect.value === 'choose') renderRouteChecklist();
-  }).observe(document.getElementById('dumpSiteList'), { childList: true });
-
-  // ---- Helpers ----
-  // Same as jsonp() but with a longer timeout — routing can take a few seconds.
-  function jsonpWithTimeout(url, timeoutMs) {
-    return new Promise((resolve, reject) => {
-      const cbName = 'cb_' + Math.random().toString(36).slice(2);
-      const script = document.createElement('script');
-      function cleanup() { if (script.parentNode) script.parentNode.removeChild(script); delete window[cbName]; }
-      window[cbName] = (data) => { resolve(data); cleanup(); };
-      script.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cbName;
-      script.onerror = () => { reject(new Error('Network error — check your connection.')); cleanup(); };
-      document.body.appendChild(script);
-      setTimeout(() => { if (window[cbName]) { reject(new Error('Timed out waiting for the route.')); cleanup(); } }, timeoutMs);
-    });
-  }
-  // Accepts either [{lat, lng}] or ORS-style [[lng, lat]] arrays
-  function toLatLngPath(coords) {
-    return (coords || []).map(p => Array.isArray(p)
-      ? { lat: Number(p[1]), lng: Number(p[0]) }
-      : { lat: Number(p.lat), lng: Number(p.lng) });
-  }
-  function formatDuration(sec) {
-    const mins = Math.round(sec / 60);
-    if (mins < 60) return mins + ' min';
-    return Math.floor(mins / 60) + ' h ' + (mins % 60) + ' min';
-  }
-
-  // ---- Plan Route button ----
   document.getElementById('planRouteBtn').addEventListener('click', async () => {
     const btn = document.getElementById('planRouteBtn');
     const statusEl = document.getElementById('routeStatus');
     const summaryCard = document.getElementById('routeSummaryCard');
-    const showStatus = (msg) => { statusEl.style.display = 'block'; statusEl.textContent = msg; };
-
-    if (WEB_APP_URL.includes('PASTE_YOUR')) {
-      showStatus('Setup needed: paste the Apps Script deployment URL into index.html.');
+    if (ORS_API_KEY.includes('PASTE_YOUR')) {
+      statusEl.style.display = 'block';
+      statusEl.textContent = 'Setup needed: paste your free OpenRouteService API key into index.html.';
       return;
     }
-    if (!dumpMapLoaded || !dumpMap || Object.keys(siteMarkers).length === 0) {
-      showStatus('The map is still loading, or no sites are logged yet. Wait for the pins to appear, then try again.');
+    if (!dumpMapLoaded || Object.keys(siteMarkers).length === 0) {
+      statusEl.style.display = 'block';
+      statusEl.textContent = 'No active sites to route to yet.';
       return;
     }
-
-    let stops = getActiveSites();
-    if (routeSiteModeSelect.value === 'choose') {
-      const chosen = new Set(
-        [...routeSiteChecklist.querySelectorAll('input[type=checkbox]:checked')].map(cb => cb.value)
-      );
-      stops = stops.filter(s => chosen.has(s.siteId));
-      if (!stops.length) { showStatus('Tick at least one site to visit.'); return; }
-    } else if (!stops.length) {
-      showStatus('All logged sites are already marked Cleared — nothing to route to.');
-      return;
-    }
-    if (stops.length > 48) {
-      showStatus('Too many stops for one route (limit 48). Use "Choose sites" to pick fewer.');
-      return;
-    }
-
-    const profile = document.getElementById('routeProfileSelect').value;
     btn.disabled = true;
-    showStatus('Calculating route...');
+    statusEl.style.display = 'block';
+    statusEl.textContent = 'Calculating route...';
     summaryCard.style.display = 'none';
 
     try {
-      const ordered = nearestNeighborOrder(VPS_COORDS, stops);
-      const coords = [VPS_COORDS, ...ordered, VPS_COORDS]
-        .map(p => [Number(p.lng.toFixed(6)), Number(p.lat.toFixed(6))]);
-      const url = WEB_APP_URL + '?action=planRoute'
-        + '&profile=' + encodeURIComponent(profile)
-        + '&coords=' + encodeURIComponent(JSON.stringify(coords));
+      // active sites only — Cleared sites are excluded
+      const activePoints = Object.entries(siteMarkers)
+        .filter(([, entry]) => entry.latest.Status !== 'Cleared')
+        .map(([siteId, entry]) => ({
+          siteId,
+          lat: entry.marker.getPosition().lat(),
+          lng: entry.marker.getPosition().lng(),
+        }));
 
-      const result = await jsonpWithTimeout(url, 30000);
-      if (!result || result.status !== 'ok') {
-        throw new Error((result && result.message) ||
-          'Route request failed — make sure Code.gs has the planRoute action and has been redeployed.');
+      if (activePoints.length === 0) {
+        statusEl.textContent = 'All logged sites are already marked Cleared — nothing to route to.';
+        btn.disabled = false;
+        return;
       }
-      const path = toLatLngPath(result.pathCoords);
-      if (path.length < 2) throw new Error('The routing service returned an empty path.');
+
+      const ordered = nearestNeighborOrder(VPS_COORDS, activePoints);
+      const coordsForRoute = [VPS_COORDS, ...ordered, VPS_COORDS].map(p => [p.lng, p.lat]);
+
+      const resp = await fetch('https://api.openrouteservice.org/v2/directions/foot-walking/geojson', {
+        method: 'POST',
+        headers: { 'Authorization': ORS_API_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ coordinates: coordsForRoute }),
+      });
+      if (!resp.ok) throw new Error('Route request failed (' + resp.status + ')');
+      const geojson = await resp.json();
+      const feature = geojson.features[0];
+      const pathCoords = feature.geometry.coordinates.map(c => ({ lat: c[1], lng: c[0] }));
+      const summary = feature.properties.summary; // { distance (m), duration (s) }
 
       if (routePolyline) routePolyline.setMap(null);
       routePolyline = new google.maps.Polyline({
-        path, strokeColor: '#2E5339', strokeWeight: 4, strokeOpacity: 0.9, map: dumpMap,
+        path: pathCoords, strokeColor: '#2E5339', strokeWeight: 4, strokeOpacity: 0.9,
       });
-
-      if (routeVpsMarker) routeVpsMarker.setMap(null);
-      routeVpsMarker = new google.maps.Marker({
-        position: VPS_COORDS, map: dumpMap, title: 'VPS — start/end', zIndex: 999,
-        label: { text: 'VPS', color: '#FFFFFF', fontWeight: 'bold', fontSize: '10px' },
-        icon: {
-          path: google.maps.SymbolPath.CIRCLE, scale: 15,
-          fillColor: '#1F3B2C', fillOpacity: 1, strokeColor: '#FFFFFF', strokeWeight: 2,
-        },
-      });
+      routePolyline.setMap(dumpMap);
 
       const bounds = new google.maps.LatLngBounds();
-      path.forEach(p => bounds.extend(p));
+      pathCoords.forEach(p => bounds.extend(p));
       dumpMap.fitBounds(bounds);
 
-      const stopOrder = ['VPS', ...ordered.map(s => s.siteId), 'VPS'].join(' → ');
       document.getElementById('routeStopsLine').textContent =
-        `Round trip: ${ordered.length} site(s) — ${stopOrder}`;
+        `Round trip: ${activePoints.length} active site(s), starting and ending at VPS.`;
       document.getElementById('routeDistanceLine').textContent =
-        `Estimated distance: ${(Number(result.distance || 0) / 1000).toFixed(1)} km · ` +
-        `Estimated time: ${formatDuration(Number(result.duration || 0))} (${ROUTE_PROFILE_LABELS[profile] || profile}).`;
-      summaryCard.style.display = 'block'; const navDiv = document.getElementById('routeNavLinks'); const travelMode = profile === 'driving-car' ? 'driving' : 'walking'; const navPts = [VPS_COORDS, ...ordered, VPS_COORDS].map(p => p.lat.toFixed(6) + ',' + p.lng.toFixed(6)); const navLegs = []; for (let i = 0; i < navPts.length - 1; i += 10) navLegs.push(navPts.slice(i, i + 11)); navDiv.innerHTML = navLegs.map((leg, n) => { const wps = leg.slice(1, -1); const url = 'https://www.google.com/maps/dir/?api=1&origin=' + leg[0] + '&destination=' + leg[leg.length - 1] + '&travelmode=' + travelMode + (wps.length ? '&waypoints=' + encodeURIComponent(wps.join('|')) : ''); const label = navLegs.length === 1 ? 'Start navigation in Google Maps' : 'Start navigation - part ' + (n + 1) + ' of ' + navLegs.length; return '<a href="' + url + '" target="_blank" rel="noopener" style="display:block; text-align:center; padding:13px; border-radius:12px; background:var(--soil); color:#fff; font-weight:700; font-size:15px; text-decoration:none;">' + label + '</a>'; }).join(''); document.getElementById('dumpMapContainer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        `Estimated distance: ${(summary.distance / 1000).toFixed(1)} km · Estimated time: ${Math.round(summary.duration / 60)} min (walking).`;
+      summaryCard.style.display = 'block';
       statusEl.style.display = 'none';
     } catch (err) {
-      showStatus('Could not calculate route: ' + (err && err.message ? err.message : 'unknown error'));
+      statusEl.textContent = 'Could not calculate route — check your API key and connection, then try again.';
     } finally {
       btn.disabled = false;
     }
@@ -1551,11 +1682,11 @@
   }
 
   const DECOMP_INFO = {
-    Organic: "Typically breaks down in 2–8 weeks under normal composting conditions. Best disposed of via composting rather than open dumping or burning.",
-    Plastic: "Can take 450 years or more to break down in the environment. Recycle where possible; avoid burning — it releases toxic fumes.",
-    Paper: "Usually decomposes in 2–6 weeks if uncoated. Recycle or compost — avoid mixing with plastic-coated paper.",
-    Glass: "Does not meaningfully decompose — it can persist almost indefinitely. Glass can be recycled endlessly without losing quality.",
-    Metal: "Can take 50–200+ years to decompose depending on the metal. Has high scrap value — recycle rather than discard.",
+    Organic: "Typically breaks down in 2\u20138 weeks under normal composting conditions. Best disposed of via composting rather than open dumping or burning.",
+    Plastic: "Can take 450 years or more to break down in the environment. Recycle where possible; avoid burning \u2014 it releases toxic fumes.",
+    Paper: "Usually decomposes in 2\u20136 weeks if uncoated. Recycle or compost \u2014 avoid mixing with plastic-coated paper.",
+    Glass: "Does not meaningfully decompose \u2014 it can persist almost indefinitely. Glass can be recycled endlessly without losing quality.",
+    Metal: "Can take 50\u2013200+ years to decompose depending on the metal. Has high scrap value \u2014 recycle rather than discard.",
     Other: "Decomposition time varies widely. When unsure of the material, avoid burning it and set it aside for manual sorting.",
   };
   function generateRequestId() {
@@ -1711,6 +1842,17 @@
   function pct(v) { return (v === null || v === undefined || isNaN(v)) ? '–' : (v * 100).toFixed(0) + '%'; }
   function num(v, d) { return (v === null || v === undefined || isNaN(v)) ? '–' : v.toFixed(d === undefined ? 1 : d); }
 
+  function renderBars(containerId, counts, total) {
+    const el = document.getElementById(containerId);
+    const entries = Object.entries(counts || {}).sort((a, b) => b[1] - a[1]);
+    if (!entries.length || !total) { el.innerHTML = ''; return; }
+    const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    el.innerHTML = entries.map(([label, count]) => {
+      const p = Math.round(count / total * 100);
+      return `<div class="barrier-row"><div class="barrier-label">${esc(label)} — ${count} (${p}%)</div><div class="barrier-bar-track"><div class="barrier-bar-fill" style="width:${p}%"></div></div></div>`;
+    }).join('');
+  }
+
   async function loadDashboard() {
     document.getElementById('lastUpdated').textContent = 'Loading...';
     if (WEB_APP_URL.includes('PASTE_YOUR')) {
@@ -1757,6 +1899,21 @@
               <div class="barrier-bar-track"><div class="barrier-bar-fill" style="width:${p}%"></div></div>
             </div>`;
           }).join('');
+      }
+
+      // Market survey card
+      if (data.market) {
+        const mk = data.market;
+        const mkEmpty = document.getElementById('mkEmpty');
+        document.getElementById('mk-n').textContent = mk.n;
+        document.getElementById('mk-seg').textContent = mk.segRecorded ? pct(mk.segShops / mk.segRecorded) : '–';
+        document.getElementById('mk-ud').textContent = mk.n ? pct(mk.udShops / mk.n) : '–';
+        document.getElementById('mk-burn').textContent = mk.n ? pct(mk.burnDumpShops / mk.n) : '–';
+        mkEmpty.style.display = mk.n ? 'none' : 'block';
+        renderBars('mkSegBars', mk.segregation, mk.n);
+        renderBars('mkDispBars', mk.disposal, mk.n);
+        renderBars('mkCollBars', mk.collection, mk.n);
+        renderBars('mkTypeBars', mk.shopTypes, mk.n);
       }
 
       // Auto-written summary sentences

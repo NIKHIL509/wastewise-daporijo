@@ -4,23 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WasteWise Daporijo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <!-- Chart.js is lazy-loaded on first use (Dashboard, Waste Audit charts) — keeps the initial page load lighter, especially on memory-constrained phones -->
 <style>
   :root {
-    --soil: #2E5339;
-    --soil-dark: #1F3B2C;
-    --compost: #8C6D3F;
-    --paper: #FBF8F2;
+    --soil: #0f6e44;        /* WasteWise green: "Wise", buttons, links */
+    --soil-dark: #0b3d2a;   /* deep green: opening screen */
+    --compost: #8a5a12;
+    --paper: #f6f4ee;
     --card: #FFFFFF;
-    --ink: #26302B;
-    --ink-soft: #63706A;
-    --line: #E3E0D6;
+    --ink: #16211c;
+    --ink-soft: #5c6b64;
+    --line: #dfe3dc;
     --radius: 14px;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
     background: var(--paper);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
@@ -31,8 +34,8 @@
     border-bottom: 2px solid var(--soil);
     margin-bottom: 16px;
   }
-  .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px; color: var(--compost); font-weight: 700; margin: 0 0 6px; }
-  h1 { font-size: 22px; margin: 0 0 4px; color: var(--soil-dark); letter-spacing: -0.01em; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; color: var(--ink-soft); font-weight: 700; margin: 0 0 6px; }
+  h1 { font-size: 22px; margin: 0 0 4px; color: var(--ink); font-weight: 400; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 4px; }
   .sub { font-size: 13px; color: var(--ink-soft); margin: 0; }
 
   nav { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 18px; padding-bottom: 2px; }
@@ -50,7 +53,7 @@
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 18px 16px; margin-bottom: 14px;
   }
-  .card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--soil); margin: 0 0 14px; font-weight: 700; }
+  .card h2 { font-size: 18px; line-height: 24px; color: var(--ink); margin: 0 0 14px; font-weight: 700; }
 
   label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
   .field { margin-bottom: 16px; }
@@ -121,18 +124,20 @@
   /* ---------- Splash screen ---------- */
   .splash-screen {
     position: fixed; inset: 0; z-index: 9999;
-    background: linear-gradient(160deg, var(--soil-dark), var(--soil));
+    background: var(--soil-dark);
     display: flex; align-items: center; justify-content: center; flex-direction: column;
     color: #fff; text-align: center; padding: 20px; cursor: pointer;
     animation: splashFadeOut 0.6s ease 4s forwards;
   }
   .splash-content { animation: splashRise 0.9s ease; }
-  .splash-icon { font-size: 54px; animation: splashPulse 1.8s ease-in-out infinite; }
-  .splash-title { font-size: 28px; font-weight: 800; margin: 12px 0 6px; letter-spacing: -0.01em; }
-  .splash-sub { font-size: 13px; opacity: 0.88; margin: 0 0 8px; max-width: 320px; }
-  .splash-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; margin: 0 0 26px; }
+  .splash-emblem { width: 200px; height: 200px; display: block; margin: 0 auto 22px; }
+  .splash-title { margin: 0 0 12px; font-weight: 400; justify-content: center; }
+  .splash-title .ww-name { font-size: 44px; }
+  .splash-place { font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.34em; text-transform: uppercase; color: #a9c7b8; margin: 0 0 18px; padding-left: 0.34em; }
+  .splash-line { font-size: 16px; line-height: 24px; font-weight: 500; color: #d6e6dc; margin: 0 0 30px; }
+  .splash-sub { font-size: 12px; line-height: 18px; color: #a9c7b8; margin: 18px 0 0; max-width: 320px; }
   .splash-bar { width: 200px; height: 4px; background: rgba(255,255,255,0.25); border-radius: 999px; overflow: hidden; margin: 0 auto; }
-  .splash-bar-fill { height: 100%; background: #fff; width: 0%; animation: splashBarFill 3.6s ease forwards; }
+  .splash-bar-fill { height: 100%; background: #e4c36a; width: 0%; animation: splashBarFill 3.6s ease forwards; }
   @keyframes splashRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes splashPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
   @keyframes splashBarFill { from { width: 0%; } to { width: 100%; } }
@@ -147,8 +152,9 @@
     max-width: 360px; width: 100%; background: var(--card); border: 1px solid var(--line);
     border-radius: var(--radius); padding: 32px 26px; text-align: center;
   }
-  .login-icon { font-size: 38px; margin-bottom: 8px; }
-  .login-card h1 { font-size: 20px; margin: 0 0 4px; color: var(--soil-dark); }
+  .login-emblem { width: 96px; height: 96px; display: block; margin: 0 auto 12px; }
+  .login-card h1 { margin: 0 0 8px; font-weight: 400; }
+  .login-card h1 .ww-name { font-size: 30px; }
   .login-sub { font-size: 13px; color: var(--ink-soft); margin: 0 0 22px; }
   .login-btn {
     width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 15px;
@@ -173,6 +179,133 @@
     background: none; border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px;
     font-size: 11px; font-weight: 700; color: var(--ink-soft); cursor: pointer;
   }
+
+  /* ---------- WasteWise text style (name, headings, labels) ---------- */
+  .ww-name { letter-spacing: -0.025em; line-height: 1; white-space: nowrap; font-size: 22px; }
+  .ww-name b { font-weight: 500; color: var(--ink); }
+  .ww-name strong { font-weight: 800; color: var(--soil); }
+  .ww-name.on-dark b { color: #fff; }
+  .ww-name.on-dark strong { color: #e4c36a; }
+  .ww-page-title { font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -0.015em; margin: 0; color: var(--ink); }
+  .ww-section { font-size: 18px; line-height: 24px; font-weight: 700; margin: 26px 0 10px; color: var(--ink); }
+  .ww-card-title { font-size: 16px; line-height: 22px; font-weight: 600; margin: 0 0 12px; color: var(--ink); }
+  .ww-label { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 4px; }
+
+  /* ---------- Dashboard ---------- */
+  .wrap:has(#view-dashboard.active) { max-width: 1120px; }
+  .db-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .db-updated { font-size: 13px; line-height: 18px; color: var(--ink-soft); margin: 4px 0 0; }
+  .db-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .db-btn { font-family: inherit; font-size: 14px; font-weight: 700; color: var(--soil); background: var(--card); border: 1.5px solid var(--line);
+            border-radius: 8px; min-height: 44px; padding: 8px 14px; cursor: pointer; }
+  .db-btn:hover { border-color: var(--soil); }
+  .db-btn-solid { background: var(--soil); border-color: var(--soil); color: #fff; }
+  .db-btn-solid:hover { background: var(--soil-dark); }
+
+  .db-filters { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: flex-end; background: var(--card); border: 1px solid var(--line);
+                border-radius: 12px; padding: 12px 14px; }
+  .db-filter { display: flex; flex-direction: column; gap: 4px; flex: 1 1 150px; min-width: 0; }
+  .db-filter[hidden], .db-clear[hidden], .db-notice[hidden] { display: none; }
+  .db-filter label { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin: 0; }
+  .db-filter select, .db-filter input { padding: 9px 10px; font-size: 14px; min-height: 44px; background: var(--card); }
+  .db-clear { flex: 0 0 auto; }
+  .db-notice { font-size: 13px; line-height: 19px; color: #6b4a0a; background: #fbf3dc; border: 1px solid #ead9a6; border-radius: 10px; padding: 10px 12px; margin: 10px 0 0; }
+  .db-filter-summary { font-size: 13px; line-height: 18px; color: var(--ink-soft); margin: 8px 2px 0; }
+  .db-n { font-size: 13px; font-weight: 500; color: var(--ink-soft); margin-left: 6px; white-space: nowrap; }
+  #dbBody.db-loading { opacity: 0.55; }
+
+  .db-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 12px; }
+  .db-tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .db-tile .t-label { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+  .db-tile .t-value { font-size: 28px; line-height: 34px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+  .db-tile .t-value small { font-size: 14px; font-weight: 600; color: var(--ink-soft); letter-spacing: 0; }
+  .db-tile .t-sub { font-size: 12.5px; line-height: 17px; color: var(--ink-soft); }
+  .db-meter { height: 6px; border-radius: 3px; background: #d5e6dc; overflow: hidden; margin-top: 4px; }
+  .db-meter > span { display: block; height: 100%; background: #1f8a5a; border-radius: 0 3px 3px 0; }
+
+  .db-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 14px; min-width: 0; }
+  .db-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .db-grid .db-card { margin-top: 0; }
+  .db-card .c-sub { font-size: 13px; line-height: 18px; color: var(--ink-soft); margin: -8px 0 12px; }
+  .db-card .c-note { font-size: 12.5px; line-height: 18px; color: var(--ink-soft); margin: 12px 0 0; }
+  .db-empty { font-size: 13px; line-height: 19px; color: var(--ink-soft); margin: 0; }
+  .db-wide { grid-column: 1 / -1; }
+
+  .db-findings { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px 28px; }
+  .db-findings li { font-size: 15px; line-height: 22px; padding-left: 14px; border-left: 3px solid #1f8a5a; }
+  .db-findings li b { font-weight: 800; }
+
+  /* horizontal bars: thin marks, value always written beside the label */
+  .db-bars { display: flex; flex-direction: column; gap: 10px; }
+  .db-bar .b-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13.5px; line-height: 18px; }
+  .db-bar .b-label { color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+  .db-bar .b-val { color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .db-bar .b-val b { color: var(--ink); font-weight: 700; }
+  .db-bar .b-track { height: 8px; background: #edf0ea; border-radius: 0 4px 4px 0; margin-top: 4px; overflow: hidden; }
+  .db-bar .b-fill { display: block; height: 100%; background: #1f8a5a; border-radius: 0 4px 4px 0; min-width: 2px; }
+  .db-bar:hover .b-fill { background: #0f6e44; }
+
+  /* part-to-whole strip with a 2px surface gap between segments */
+  .db-stack { display: flex; gap: 2px; height: 14px; border-radius: 4px; overflow: hidden; background: var(--card); }
+  .db-stack > span { display: block; height: 100%; min-width: 2px; }
+  .db-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 13px; line-height: 18px; color: var(--ink); }
+  .db-legend li { display: flex; align-items: center; gap: 6px; }
+  .db-legend i { width: 10px; height: 10px; border-radius: 2px; flex: none; display: inline-block; }
+  .db-legend .l-val { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+  .db-mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px 16px; }
+  .db-mini .m-label { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+  .db-mini .m-value { font-size: 22px; line-height: 28px; font-weight: 800; color: var(--ink); }
+  .db-mini .m-value small { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+  .db-mini .m-sub { font-size: 12.5px; line-height: 17px; color: var(--ink-soft); }
+
+  .db-table-wrap { overflow-x: auto; }
+  .db-table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 19px; }
+  .db-table th { text-align: left; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); padding: 6px 12px 6px 0; border-bottom: 1.5px solid var(--ink); white-space: nowrap; }
+  .db-table td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .db-table td.num, .db-table th.num { text-align: right; font-variant-numeric: tabular-nums; padding-left: 12px; padding-right: 18px; }
+  .db-table td.num:last-child, .db-table th.num:last-child { padding-right: 0; }
+  .db-table tr:last-child td { border-bottom: 0; }
+  .db-table .src { color: var(--ink-soft); font-size: 12.5px; }
+
+  .db-chart { position: relative; height: 270px; }
+  .db-status { display: inline-flex; align-items: center; gap: 6px; }
+  .db-status i { width: 18px; height: 18px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 800; font-style: normal; display: inline-flex; align-items: center; justify-content: center; }
+  .db-rates { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px 10px; margin-top: 12px; }
+  .db-rates label { font-size: 12px; font-weight: 600; color: var(--ink-soft); margin: 0 0 3px; }
+  .db-rates input { padding: 8px 9px; font-size: 14px; min-height: 40px; }
+  details.db-card summary { cursor: pointer; margin: 0; }
+  details.db-card[open] summary { margin-bottom: 12px; }
+  details.db-data { margin-top: 12px; font-size: 13px; }
+  details.db-data summary { cursor: pointer; color: var(--soil); font-weight: 700; }
+  .db-check ul { margin: 6px 0 12px; padding-left: 18px; font-size: 13.5px; line-height: 20px; }
+  .db-check p { font-size: 13.5px; line-height: 20px; margin: 0 0 8px; }
+  .db-print-head { display: none; }
+
+  @media (max-width: 560px) {
+    .db-actions { width: 100%; }
+    .db-actions .db-btn { flex: 1 1 0; }
+    .db-filter { flex: 1 1 130px; }
+  }
+
+  /* ---------- Printed report / Save as PDF ---------- */
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    header, nav, .db-actions, .db-filters, .db-notice, #switchRoleBtn, .db-rates-edit { display: none !important; }
+    .wrap { max-width: none !important; padding: 0; }
+    .db-print-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 12px; }
+    .db-print-title { font-size: 15px; font-weight: 700; }
+    .db-print-meta { font-size: 12px; color: var(--ink-soft); margin-left: auto; }
+    .db-top { margin-bottom: 4px; }
+    .ww-page-title { font-size: 22px; }
+    .db-card, .db-tile, .db-bar, .db-findings li, .db-table tr { break-inside: avoid; }
+    .ww-section { break-after: avoid; margin-top: 18px; }
+    .db-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .db-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .db-card { padding: 12px; }
+    details.db-check > *:not(summary) { display: block; }
+  }
 </style>
 </head>
 <body>
@@ -180,19 +313,20 @@
 <!-- SPLASH SCREEN -->
 <div id="splashScreen" class="splash-screen">
   <div class="splash-content">
-    <div class="splash-icon">🌱</div>
-    <h1 class="splash-title">WasteWise Daporijo</h1>
-    <p class="splash-sub">Prototype built by Vivekananda Public School, Daporijo</p>
-    <p class="splash-tag">NCSC 2026–27</p>
+    <img class="splash-emblem" src="emblem.webp" alt="" onerror="this.remove()">
+    <h1 class="splash-title"><span class="ww-name on-dark"><b>Waste</b><strong>Wise</strong></span></h1>
+    <p class="splash-place">Daporijo</p>
+    <p class="splash-line">Waste used wisely.<br>Cleaner town. Better income.</p>
     <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+    <p class="splash-sub">Prototype built by Vivekananda Public School, Daporijo · NCSC 2026–27</p>
   </div>
 </div>
 
 <!-- LOGIN SCREEN -->
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
-    <div class="login-icon">🌿</div>
-    <h1>WasteWise Daporijo</h1>
+    <img class="login-emblem" src="emblem.webp" alt="" onerror="this.remove()">
+    <h1 style="justify-content:center;"><span class="ww-name"><b>Waste</b><strong>Wise</strong></span></h1>
     <p class="login-sub">Choose how you'd like to continue</p>
     <button class="login-btn login-btn-citizen" id="citizenLoginBtn">Continue as Citizen</button>
     <p class="login-hint">Report a dumping site or check the map — no login needed.</p>
@@ -211,7 +345,7 @@
   <header style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
     <div>
       <p class="eyebrow">Vivekananda Public School · Daporijo</p>
-      <h1>WasteWise Daporijo <span class="role-badge" id="roleBadge"></span></h1>
+      <h1><span class="ww-name"><b>Waste</b><strong>Wise</strong></span> <span class="role-badge" id="roleBadge"></span></h1>
       <p class="sub">One place to log field data and see where the project stands.</p>
     </div>
     <button id="switchRoleBtn" type="button">Switch role</button>
@@ -233,74 +367,86 @@
 
   <!-- DASHBOARD -->
   <section id="view-dashboard" class="view active">
-    <div class="refresh-row">
-      <span class="sub" id="lastUpdated">Not loaded yet</span>
-      <button id="refreshBtn" type="button">Refresh</button>
+
+    <!-- shown only on the printed / PDF report -->
+    <div class="db-print-head">
+      <span class="ww-name"><b>Waste</b><strong>Wise</strong></span>
+      <span class="db-print-title">Daporijo · Dashboard report</span>
+      <span class="db-print-meta" id="dbPrintMeta"></span>
     </div>
 
-    <div class="stat-grid">
-      <div class="stat">
-        <div class="label">Households surveyed</div><div class="value" id="s-hh-n">–</div>
-        <div class="progress" id="s-hh-progress"></div>
+    <div class="db-top">
+      <div>
+        <p class="ww-label">Daporijo field data</p>
+        <h2 class="ww-page-title">Dashboard</h2>
+        <p class="db-updated" id="lastUpdated">Not loaded yet</p>
       </div>
-      <div class="stat">
-        <div class="label">Waste audit samples</div><div class="value" id="s-audit-n">–</div>
-        <div class="progress" id="s-audit-progress"></div>
+      <div class="db-actions">
+        <button id="refreshBtn" type="button" class="db-btn">Refresh</button>
+        <button id="printBtn" type="button" class="db-btn db-btn-solid">Print / Save as PDF</button>
       </div>
-      <div class="stat"><div class="label">% segregating at source</div><div class="value" id="s-hh-seg">–</div></div>
-      <div class="stat"><div class="label">Interviews conducted</div><div class="value" id="s-int-n">–</div></div>
     </div>
 
-    <div class="card">
-      <h2>Town Waste Composition</h2>
-      <div class="chart-wrap"><canvas id="chartComposition"></canvas></div>
-      <p class="empty" id="compositionEmpty" style="display:none;">No audit samples logged yet.</p>
-    </div>
-
-    <div class="card">
-      <h2>Hostel Pilot — Per-Capita Disposal (kg/day)</h2>
-      <div class="chart-wrap"><canvas id="chartHostel"></canvas></div>
-      <p class="empty" id="hostelEmpty" style="display:none;">Log baseline and pilot entries to see this comparison.</p>
-    </div>
-
-    <div class="stat-grid">
-      <div class="stat"><div class="label">Reduction, baseline → pilot</div><div class="value" id="s-reduction">–</div></div>
-      <div class="stat"><div class="label">Avg. segregation compliance (pilot)</div><div class="value" id="s-compliance">–</div></div>
-    </div>
-
-    <div class="card">
-      <h2>Why Households Don't Segregate</h2>
-      <div id="barrierBreakdown"></div>
-      <p class="empty" id="barrierEmpty" style="display:none;">No data yet — logged once households reporting "No" to segregation come in.</p>
-    </div>
-
-    <div class="card">
-      <h2>Market Survey — Shops</h2>
-      <div class="stat-grid">
-        <div class="stat"><div class="label">Shops surveyed</div><div class="value" id="mk-n">–</div></div>
-        <div class="stat"><div class="label">Segregate fully or partly</div><div class="value" id="mk-seg">–</div></div>
-        <div class="stat"><div class="label">Use UD&amp;PA collection</div><div class="value" id="mk-ud">–</div></div>
-        <div class="stat"><div class="label">Burn or dump waste</div><div class="value" id="mk-burn">–</div></div>
+    <!-- one filter row: it scopes everything below it -->
+    <div class="db-filters" id="dbFilters">
+      <div class="db-filter">
+        <label for="fDate">Period</label>
+        <select id="fDate">
+          <option value="all">All dates</option>
+          <option value="7">Last 7 days</option>
+          <option value="30">Last 30 days</option>
+          <option value="custom">Choose dates…</option>
+        </select>
       </div>
-      <p class="hint" style="margin:6px 0 8px;"><b>Segregation</b></p><div id="mkSegBars"></div>
-      <p class="hint" style="margin:14px 0 8px;"><b>Where the waste goes</b> (a shop can use more than one)</p><div id="mkDispBars"></div>
-      <p class="hint" style="margin:14px 0 8px;"><b>Collection frequency</b></p><div id="mkCollBars"></div>
-      <p class="hint" style="margin:14px 0 8px;"><b>Shop types</b></p><div id="mkTypeBars"></div>
-      <p class="empty" id="mkEmpty" style="display:none;">No market survey entries yet.</p>
+      <div class="db-filter db-filter-custom" id="fCustomWrap" hidden>
+        <label for="fFrom">From</label><input type="date" id="fFrom">
+      </div>
+      <div class="db-filter db-filter-custom" id="fCustomWrap2" hidden>
+        <label for="fTo">To</label><input type="date" id="fTo">
+      </div>
+      <div class="db-filter">
+        <label for="fMarket">Market</label>
+        <select id="fMarket"><option value="">All markets</option></select>
+      </div>
+      <div class="db-filter">
+        <label for="fWard">Ward / locality</label>
+        <select id="fWard"><option value="">All wards</option></select>
+      </div>
+      <button type="button" class="db-btn db-clear" id="fClear" hidden>Clear filters</button>
     </div>
+    <p class="db-notice" id="dbNotice" hidden></p>
+    <p class="db-filter-summary" id="dbFilterSummary"></p>
 
-    <div class="card sentence-card">
-      <h2>What the Numbers Say</h2>
-      <p id="sentence-baseline">–</p>
-      <p id="sentence-benchmark">–</p>
-      <p id="sentence-dumpsites">–</p>
-    </div>
+    <div id="dbBody">
+      <h3 class="ww-section">At a glance</h3>
+      <div class="db-tiles" id="dbTiles"></div>
 
-    <div class="card">
-      <h2>Short-Range Trend — Hostel Pilot</h2>
-      <p class="hint" style="margin-bottom:10px;">A straight-line projection based only on the pilot's own daily numbers — not a broader forecast.</p>
-      <div class="chart-wrap"><canvas id="chartTrend"></canvas></div>
-      <p class="empty" id="trendEmpty" style="display:none;">Need at least 3 pilot days logged to show a trend.</p>
+      <div class="db-card" id="dbFindingsCard">
+        <h3 class="ww-card-title">What the numbers say</h3>
+        <ul class="db-findings" id="dbFindings"></ul>
+      </div>
+
+      <div class="db-card">
+        <h3 class="ww-card-title">Against the reference values</h3>
+        <div class="db-table-wrap"><table class="db-table" id="dbBench"></table></div>
+      </div>
+
+      <h3 class="ww-section">Households <span class="db-n" id="dbHhN"></span></h3>
+      <div class="db-grid" id="dbHouseholds"></div>
+
+      <h3 class="ww-section">Markets and shops <span class="db-n" id="dbMkN"></span></h3>
+      <div class="db-grid" id="dbMarket"></div>
+
+      <h3 class="ww-section">Hostel pilot <span class="db-n" id="dbHoN"></span></h3>
+      <div class="db-grid" id="dbHostel"></div>
+
+      <h3 class="ww-section">Dump sites <span class="db-n" id="dbDsN"></span></h3>
+      <div class="db-grid" id="dbDumps"></div>
+
+      <details class="db-card db-check">
+        <summary class="ww-card-title">Data check and method</summary>
+        <div id="dbCheck"></div>
+      </details>
     </div>
   </section>
 
@@ -910,7 +1056,7 @@
   });
 
   // default all date fields to today
-  document.querySelectorAll('input[type=date]').forEach(el => el.value = new Date().toISOString().slice(0,10));
+  document.querySelectorAll('form input[type=date]').forEach(el => el.value = new Date().toISOString().slice(0,10));
 
   // ---------- Hostel compliance slider + baseline/pilot toggle ----------
   const complianceSlider = document.getElementById('complianceSlider');
@@ -960,7 +1106,7 @@
         status.className = 'status ok';
         status.textContent = 'Saved.';
         form.reset();
-        document.querySelectorAll('input[type=date]').forEach(el => el.value = new Date().toISOString().slice(0,10));
+        document.querySelectorAll('form input[type=date]').forEach(el => el.value = new Date().toISOString().slice(0,10));
         if (type === 'hostel') { complianceSlider.value = 70; complianceVal.textContent = '70%'; complianceField.style.display = 'none'; document.querySelector('[name=residents]').value = 110; }
       } catch (err) {
         status.className = 'status err';
@@ -1823,9 +1969,10 @@
   }
   document.getElementById('activityRefreshBtn').addEventListener('click', loadActivityLog);
 
-  // ---------- Dashboard (JSONP GET, since Apps Script has no CORS headers) ----------
-  let compositionChart, hostelChart, trendChart;
-
+  // ---------- Dashboard ----------
+  // Data comes over JSONP (Apps Script has no CORS headers).
+  //   action=dashboardData  -> rows of every tab (needs Dashboard.gs) -> filters work
+  //   action=dashboard      -> the older ready-made summary, used until Dashboard.gs is installed
   function jsonp(url) {
     return new Promise((resolve, reject) => {
       const cbName = 'cb_' + Math.random().toString(36).slice(2);
@@ -1833,170 +1980,650 @@
       const script = document.createElement('script');
       script.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cbName;
       script.onerror = () => { reject(new Error('Network error')); cleanup(); };
-      function cleanup() { document.body.removeChild(script); delete window[cbName]; }
+      function cleanup() { if (script.parentNode) script.parentNode.removeChild(script); delete window[cbName]; }
       document.body.appendChild(script);
-      setTimeout(() => { if (window[cbName]) { reject(new Error('Timed out')); cleanup(); } }, 10000);
+      setTimeout(() => { if (window[cbName]) { reject(new Error('Timed out')); cleanup(); } }, 15000);
     });
   }
 
-  function pct(v) { return (v === null || v === undefined || isNaN(v)) ? '–' : (v * 100).toFixed(0) + '%'; }
-  function num(v, d) { return (v === null || v === undefined || isNaN(v)) ? '–' : v.toFixed(d === undefined ? 1 : d); }
+  // Planning numbers and reference values — edit here if they change.
+  const DB_HOUSEHOLD_TARGET = [60, 100];            // households the survey aims for
+  const DB_BENCH_PER_CAPITA = [0.2, 0.6];           // kg per person per day, typical Indian cities (CPHEEO manual)
+  const DB_BENCH_PER_CAPITA_SRC = 'CPHEEO Manual on Municipal Solid Waste Management — typical Indian cities';
+  const DB_BENCH_SEG_SRC = 'Solid Waste Management Rules, 2016 — every waste generator must segregate into three streams';
+  const DB_PROJECTION_DAYS = 7;                     // how far the hostel straight-line projection runs
+  const DB_BANDS = { '1': [0, 5, 'Under 5 kg'], '2': [5, 10, '5–10 kg'], '3': [10, 25, '10–25 kg'], '4': [25, 50, '25–50 kg'], '5': [50, 100, '50–100 kg'], '6': [100, null, 'Over 100 kg'] };
+  const DB_CATS = ['Organic', 'Plastic', 'Paper', 'Glass', 'Metal', 'Other'];
+  const DB_RECYCLABLE = ['Plastic', 'Paper', 'Glass', 'Metal'];
+  const DB_STATUS = { New: ['#E08E2B', '#fff', 'N'], Increased: ['#C0392B', '#fff', 'I'], Reduced: ['#D4AC0D', '#16211c', 'R'], Cleared: ['#27AE60', '#fff', 'C'] };
+  const DB_HH_UNSAFE = /open dump|burn|river/i;
+  const DB_MK_UNSAFE = /open dump|burn|river|drain/i;
+  const DB_COLLECTION_ORDER = ['Daily', 'Alternate days', 'Weekly', 'Monthly', 'Irregular', 'None'];
+  const DB_C_GREEN = '#1f8a5a', DB_C_ORANGE = '#c2571a';
+  const DB_RAMP3 = ['#0b3d2a', '#1f8a5a', '#7fbf9c'];   // one-hue ordinal ramp (validated)
 
-  function renderBars(containerId, counts, total) {
-    const el = document.getElementById(containerId);
-    const entries = Object.entries(counts || {}).sort((a, b) => b[1] - a[1]);
-    if (!entries.length || !total) { el.innerHTML = ''; return; }
-    const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    el.innerHTML = entries.map(([label, count]) => {
-      const p = Math.round(count / total * 100);
-      return `<div class="barrier-row"><div class="barrier-label">${esc(label)} — ${count} (${p}%)</div><div class="barrier-bar-track"><div class="barrier-bar-fill" style="width:${p}%"></div></div></div>`;
-    }).join('');
+  const DBS = { raw: null, legacy: null, rowsReady: false, chart: null, generatedAt: null, loading: false };
+
+  // --- small helpers
+  const esc = (t) => String(t === null || t === undefined ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const dbNorm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const dbHas = (v) => v !== undefined && v !== null && String(v).trim() !== '';
+  const dbNum = (v) => { if (!dbHas(v)) return null; const n = typeof v === 'number' ? v : parseFloat(String(v).replace(/,/g, '')); return isFinite(n) ? n : null; };
+  const dbYes = (v) => /^(y|yes|true|1)\b/i.test(String(v).trim());
+  const fmtN = (n, d) => (n === null || n === undefined || isNaN(n)) ? '–' : Number(n).toLocaleString('en-IN', { maximumFractionDigits: d === undefined ? 1 : d });
+  const fmtP = (x) => (x === null || x === undefined || isNaN(x)) ? '–' : Math.round(x * 100) + '%';
+  const dbSum = (a) => a.reduce((s, v) => s + (v || 0), 0);
+  const dbAvg = (a) => a.length ? dbSum(a) / a.length : null;
+  const pct = fmtP, num = fmtN;   // kept for any older code that calls them
+
+  function dbDate(v) {
+    if (!dbHas(v)) return null;
+    if (v instanceof Date) return isNaN(v) ? null : new Date(v.getFullYear(), v.getMonth(), v.getDate());
+    const s = String(v).trim();
+    let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);
+    if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+    const d = new Date(s);
+    return isNaN(d) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  const dbDay = (d) => d ? d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const dbDayShort = (d) => d ? d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '';
+  const dbIso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+
+  // count labels, merging different capitalisation; keeps the first spelling seen
+  function dbCount(values) {
+    const map = new Map();
+    values.forEach((v) => {
+      if (!dbHas(v)) return;
+      const label = String(v).trim().replace(/\s+/g, ' ');
+      const key = label.toLowerCase();
+      if (!map.has(key)) map.set(key, { n: 0, spell: {} });
+      const e = map.get(key); e.n++; e.spell[label] = (e.spell[label] || 0) + 1;
+    });
+    // show the most common spelling
+    return [...map.values()].map((e) => [Object.keys(e.spell).sort((a, b) => e.spell[b] - e.spell[a])[0], e.n]).sort((a, b) => b[1] - a[1]);
+  }
+  const dbSplit = (v) => dbHas(v) ? String(v).split(/[;,]/).map((s) => s.trim()).filter(Boolean) : [];
+
+  // --- match sheet columns to the fields the dashboard needs (tolerant of header spelling)
+  const DB_FIELDS = {
+    households: {
+      date: ['date'], ward: ['ward', 'wardlocality', 'locality', 'colony'], size: ['householdsize', 'hhsize', 'familysize', 'members'],
+      waste: ['estdailywaste', 'estimateddailywaste', 'dailywaste', 'estwaste'], seg: ['segregates', 'segregatesatsource', 'segregating', 'segregate'],
+      wtp: ['willingtopay', 'willing', 'wtp'], barrier: ['segregationbarrier', 'barrier', 'ifnotsegregatingwhy', 'notsegregating', 'whynot'], disposal: ['disposalmethod', 'primarydisposalmethod', 'disposal'],
+      awareness: ['awareness', 'awarenesslevel', 'awarenessscore'], awSource: ['awarenesssource', 'sourceofawareness', 'wheredidtheirawareness', 'awarenesscome'],
+    },
+    market: {
+      date: ['date'], market: ['market', 'marketname'], ward: ['wardzone', 'ward', 'zone'], shopType: ['shoptype'], band: ['wasteband', 'band'],
+      mainWaste: ['mainwaste'], seg: ['segregation', 'segregates', 'segregate'], disposal: ['disposal', 'wherewastegoes', 'wheredoesthewastego', 'wastegoes'], collection: ['collection', 'collectionfrequency'],
+      access: ['access', 'vehicleaccess'], total: ['totalkg', 'totalweight'], Organic: ['organickg', 'organic'], Plastic: ['plastickg', 'plastic'],
+      Paper: ['paperkg', 'paper'], Glass: ['glasskg', 'glass'], Metal: ['metalkg', 'metal'], Other: ['otherkg', 'other'],
+    },
+    hostel: {
+      date: ['date'], phase: ['phase'], residents: ['residents', 'numberofresidents', 'noofresidents'], compliance: ['segregationcompliance', 'compliance'],
+      Organic: ['organic', 'organickg', 'wetorganic'], Plastic: ['plastic', 'plastickg'], Paper: ['paper', 'paperkg'], Glass: ['glass', 'glasskg'],
+      Metal: ['metal', 'metalkg'], Other: ['other', 'otherkg', 'othernonrecyclable'], disposal: ['disposal', 'disposalkg', 'wastesenttodisposal', 'senttodisposal', 'disposed', 'landfill'],
+      dry: ['dryrecyclable'],
+    },
+    dumps: { date: ['date'], site: ['siteid', 'site'], status: ['status'] },
+    audits: {
+      date: ['date'], total: ['totalweight', 'totalsampleweight', 'totalkg'], Organic: ['organic', 'organickg'], Plastic: ['plastic', 'plastickg'],
+      Paper: ['paper', 'paperkg'], Glass: ['glass', 'glasskg'], Metal: ['metal', 'metalkg'], Other: ['other', 'otherkg'],
+    },
+    interviews: { date: ['date'] },
+  };
+  const DB_AVOID = { awareness: ['awarenesssource'], collection: ['collectionpoint'], seg: ['segregationbarrier', 'segregationcompliance'], date: ['dateofbirth'] };
+  const DB_OPTIONAL = { hostel: ['dry', 'phase'], market: ['total', 'Organic', 'Plastic', 'Paper', 'Glass', 'Metal', 'Other', 'ward'], households: [], dumps: [], audits: [], interviews: [] };
+
+  function dbResolve(keys, names, avoid) {
+    const ok = (k) => !(avoid || []).some((a) => k.startsWith(a));
+    for (const n of names) if (keys.includes(n)) return n;
+    for (const n of names) { const k = keys.find((k2) => k2.startsWith(n) && ok(k2)); if (k) return k; }
+    for (const n of names) { if (n.length < 5) continue; const k = keys.find((k2) => k2.includes(n) && ok(k2)); if (k) return k; }
+    return null;
   }
 
+  // turn the raw sheets into clean records: one object per row with the fields above
+  function dbPrepare(raw) {
+    const out = { sets: {}, missing: {}, tabs: {} };
+    Object.keys(DB_FIELDS).forEach((setName) => {
+      const sheet = (raw.sheets || {})[setName];
+      const spec = DB_FIELDS[setName];
+      out.sets[setName] = []; out.missing[setName] = []; out.tabs[setName] = sheet ? (sheet.tabs || []) : null;
+      if (!sheet || !sheet.rows) return;
+      const keys = [...new Set([].concat(...sheet.rows.slice(0, 50).map((r) => Object.keys(r).map(dbNorm))).concat((sheet.headers || []).map(dbNorm)))];
+      const map = {};
+      Object.keys(spec).forEach((f) => {
+        map[f] = dbResolve(keys, spec[f], DB_AVOID[f]);
+        if (!map[f] && keys.length && !(DB_OPTIONAL[setName] || []).includes(f)) out.missing[setName].push(spec[f][0]);
+      });
+      sheet.rows.forEach((row) => {
+        const m = {}; Object.keys(row).forEach((k) => { m[dbNorm(k)] = row[k]; });
+        const rec = { _tab: row._tab || '' };
+        Object.keys(spec).forEach((f) => { rec[f] = map[f] ? m[map[f]] : undefined; });
+        rec.d = dbDate(rec.date);
+        out.sets[setName].push(rec);
+      });
+    });
+    return out;
+  }
+
+  // --- filters
+  function dbFilters() {
+    const preset = document.getElementById('fDate').value;
+    let from = null, to = null;
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    if (preset === '7' || preset === '30') { from = new Date(today); from.setDate(from.getDate() - (+preset - 1)); to = today; }
+    if (preset === 'custom') { from = dbDate(document.getElementById('fFrom').value); to = dbDate(document.getElementById('fTo').value); }
+    return { preset, from, to, market: document.getElementById('fMarket').value, ward: document.getElementById('fWard').value };
+  }
+  const dbInDate = (rec, f) => {
+    if (!f.from && !f.to) return true;
+    if (!rec.d) return false;
+    return (!f.from || rec.d >= f.from) && (!f.to || rec.d <= f.to);
+  };
+  const dbSame = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
+
+  function dbFillFilterOptions(prep) {
+    const fill = (id, allLabel, values) => {
+      const sel = document.getElementById(id), keep = sel.value;
+      sel.innerHTML = '';
+      const o = document.createElement('option'); o.value = ''; o.textContent = allLabel; sel.appendChild(o);
+      values.forEach(([label, n]) => { const op = document.createElement('option'); op.value = label; op.textContent = label + ' (' + n + ')'; sel.appendChild(op); });
+      if ([...sel.options].some((op) => op.value === keep)) sel.value = keep;
+    };
+    fill('fMarket', 'All markets', dbCount(prep.sets.market.map((r) => r.market)));
+    fill('fWard', 'All wards', dbCount(prep.sets.households.map((r) => r.ward).concat(prep.sets.market.map((r) => r.ward))));
+  }
+
+  // --- the numbers
+  function dbModel(prep, f) {
+    const M = { mode: 'rows', filtered: !!(f.from || f.to || f.market || f.ward) };
+    const span = (rows) => { const ds = rows.map((r) => r.d).filter(Boolean).sort((a, b) => a - b); return ds.length ? [ds[0], ds[ds.length - 1]] : null; };
+
+    // households
+    const hhAll = prep.sets.households;
+    const hh = hhAll.filter((r) => dbInDate(r, f) && (!f.ward || dbSame(r.ward, f.ward)));
+    const segAns = hh.filter((r) => dbHas(r.seg));
+    const nonSeg = segAns.filter((r) => !dbYes(r.seg));
+    const wtpAns = hh.filter((r) => dbHas(r.wtp));
+    const sized = hh.filter((r) => dbNum(r.size) > 0 && dbNum(r.waste) !== null);
+    const disp = dbCount(hh.map((r) => r.disposal));
+    const dispN = dbSum(disp.map((d) => d[1]));
+    const aw = hh.map((r) => dbNum(r.awareness)).filter((v) => v !== null && v >= 1 && v <= 5);
+    M.hh = {
+      n: hh.length, total: hhAll.length, span: span(hh),
+      segN: segAns.length, pctSeg: segAns.length ? segAns.filter((r) => dbYes(r.seg)).length / segAns.length : null,
+      wtpN: wtpAns.length, pctWtp: wtpAns.length ? wtpAns.filter((r) => dbYes(r.wtp)).length / wtpAns.length : null,
+      avgSize: dbAvg(hh.map((r) => dbNum(r.size)).filter((v) => v > 0)),
+      kgPerHousehold: dbAvg(hh.map((r) => dbNum(r.waste)).filter((v) => v !== null)),
+      kgPerPerson: sized.length ? dbSum(sized.map((r) => dbNum(r.waste))) / dbSum(sized.map((r) => dbNum(r.size))) : null, perPersonN: sized.length,
+      disposal: disp, disposalN: dispN, pctUnsafe: dispN ? dbSum(disp.filter((d) => DB_HH_UNSAFE.test(d[0])).map((d) => d[1])) / dispN : null,
+      barriers: dbCount(nonSeg.map((r) => r.barrier)), nonSegN: nonSeg.length,
+      awarenessAvg: dbAvg(aw), awarenessN: aw.length, awSources: dbCount(hh.map((r) => r.awSource)),
+      wards: dbCount(hh.map((r) => r.ward)).length,
+    };
+
+    // market
+    const mkAll = prep.sets.market;
+    const mk = mkAll.filter((r) => dbInDate(r, f) && (!f.market || dbSame(r.market, f.market)) && (!f.ward || dbSame(r.ward, f.ward)));
+    const shopStats = (rows) => {
+      const segRec = rows.filter((r) => dbHas(r.seg));
+      const dispRec = rows.filter((r) => dbHas(r.disposal));
+      const has = (r, re) => dbSplit(r.disposal).some((x) => re.test(x));
+      return {
+        n: rows.length, segRec: segRec.length,
+        pctSeg: segRec.length ? segRec.filter((r) => /^(fully|partly|yes|y)/i.test(String(r.seg).trim())).length / segRec.length : null,
+        dispRec: dispRec.length,
+        pctUd: dispRec.length ? dispRec.filter((r) => has(r, /ud\s*&?\s*pa|municipal/i)).length / dispRec.length : null,
+        pctUnsafe: dispRec.length ? dispRec.filter((r) => has(r, DB_MK_UNSAFE)).length / dispRec.length : null,
+        pctKabadi: dispRec.length ? dispRec.filter((r) => has(r, /kabadi|kabad|scrap/i)).length / dispRec.length : null,
+      };
+    };
+    const segCounts = { Fully: 0, Partly: 0, No: 0 };
+    mk.forEach((r) => { const s = String(r.seg || '').trim().toLowerCase(); if (/^(fully|yes|y$)/.test(s)) segCounts.Fully++; else if (/^part/.test(s)) segCounts.Partly++; else if (/^(no|n$)/.test(s)) segCounts.No++; });
+    const bands = {}; let low = 0, high = 0, banded = 0, open = 0;
+    mk.forEach((r) => {
+      const b = String(r.band === undefined || r.band === null ? '' : r.band).trim().replace(/^band\s*/i, '').charAt(0);
+      if (DB_BANDS[b]) { bands[b] = (bands[b] || 0) + 1; banded++; low += DB_BANDS[b][0]; if (DB_BANDS[b][1] === null) { open++; high += DB_BANDS[b][0]; } else high += DB_BANDS[b][1]; }
+    });
+    const coll = dbCount(mk.map((r) => r.collection));
+    coll.sort((a, b) => { const ia = DB_COLLECTION_ORDER.findIndex((x) => dbSame(x, a[0])), ib = DB_COLLECTION_ORDER.findIndex((x) => dbSame(x, b[0])); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
+    const accessCounts = { Easy: 0, Moderate: 0, Difficult: 0 };
+    mk.forEach((r) => { Object.keys(accessCounts).forEach((k) => { if (dbSame(r.access, k)) accessCounts[k]++; }); });
+    const weighed = mk.filter((r) => DB_CATS.some((c) => dbNum(r[c]) > 0));
+    const mkComp = {}; DB_CATS.forEach((c) => { mkComp[c] = dbSum(weighed.map((r) => dbNum(r[c]) || 0)); });
+    M.mk = Object.assign(shopStats(mk), {
+      total: mkAll.length, span: span(mk),
+      byMarket: dbCount(mk.map((r) => r.market)).map(([name]) => Object.assign({ market: name }, shopStats(mk.filter((r) => dbSame(r.market, name))))),
+      segCounts, disposal: dbCount([].concat(...mk.map((r) => dbSplit(r.disposal)))), collection: coll, collectionN: dbSum(coll.map((c) => c[1])),
+      shopTypes: dbCount(mk.map((r) => r.shopType)), mainWaste: dbCount([].concat(...mk.map((r) => dbSplit(r.mainWaste)))),
+      mainWasteN: mk.filter((r) => dbHas(r.mainWaste)).length,
+      bands, banded, estLow: low, estHigh: high, estOpen: open, access: accessCounts, accessN: dbSum(Object.values(accessCounts)),
+      weighedN: weighed.length, comp: mkComp,
+    });
+
+    // hostel (date filter only)
+    const hoAll = prep.sets.hostel;
+    const ho = hoAll.filter((r) => dbInDate(r, f)).map((r) => {
+      const phase = dbHas(r.phase) ? (/pilot/i.test(r.phase) ? 'Pilot' : 'Baseline') : (/pilot/i.test(r._tab) ? 'Pilot' : 'Baseline');
+      const cats = {}; DB_CATS.forEach((c) => { cats[c] = dbNum(r[c]) || 0; });
+      if (!DB_RECYCLABLE.some((c) => cats[c] > 0) && dbNum(r.dry) > 0) cats.Other += dbNum(r.dry);   // older two-column log
+      const generated = dbSum(Object.values(cats));
+      const residents = dbNum(r.residents);
+      const disposal = dbNum(r.disposal);
+      let comp = dbNum(r.compliance); if (comp !== null && comp > 1) comp = comp / 100;
+      return { d: r.d, phase, cats, generated, residents, disposal, compliance: comp,
+        perCapita: (disposal !== null && residents > 0) ? disposal / residents : null,
+        genPerCapita: (generated > 0 && residents > 0) ? generated / residents : null };
+    }).sort((a, b) => (a.d || 0) - (b.d || 0));
+    const base = ho.filter((r) => r.phase === 'Baseline'), pilot = ho.filter((r) => r.phase === 'Pilot');
+    const pc = (rows) => dbAvg(rows.map((r) => r.perCapita).filter((v) => v !== null));
+    const gpc = (rows) => dbAvg(rows.map((r) => r.genPerCapita).filter((v) => v !== null));
+    const bAvg = pc(base), pAvg = pc(pilot);
+    const compOf = (rows) => { const o = {}; DB_CATS.forEach((c) => { o[c] = dbSum(rows.map((r) => r.cats[c])); }); return o; };
+    // straight line through the pilot days
+    let trend = null;
+    const pts = pilot.filter((r) => r.perCapita !== null && r.d);
+    if (pts.length >= 3) {
+      const t0 = pts[0].d.getTime(), xs = pts.map((r) => (r.d.getTime() - t0) / 864e5), ys = pts.map((r) => r.perCapita);
+      const mx = dbAvg(xs), my = dbAvg(ys);
+      const sxx = dbSum(xs.map((x) => (x - mx) * (x - mx)));
+      if (sxx > 0) {
+        const slope = dbSum(xs.map((x, i) => (x - mx) * (ys[i] - my))) / sxx, icpt = my - slope * mx;
+        const lastX = xs[xs.length - 1];
+        const endDate = new Date(pts[pts.length - 1].d); endDate.setDate(endDate.getDate() + DB_PROJECTION_DAYS);
+        trend = { slope, from: { d: pts[pts.length - 1].d, v: Math.max(0, icpt + slope * lastX) }, to: { d: endDate, v: Math.max(0, icpt + slope * (lastX + DB_PROJECTION_DAYS)) } };
+      }
+    }
+    const valueRows = pilot.length ? pilot : ho;
+    M.ho = {
+      n: ho.length, total: hoAll.length, span: span(ho), baseDays: base.length, pilotDays: pilot.length,
+      baseAvg: bAvg, pilotAvg: pAvg, reduction: (bAvg > 0 && pAvg !== null) ? (bAvg - pAvg) / bAvg : null,
+      baseGen: gpc(base), pilotGen: gpc(pilot),
+      compliance: dbAvg(pilot.map((r) => r.compliance).filter((v) => v !== null)),
+      series: ho.filter((r) => r.d && r.perCapita !== null), trend,
+      comp: compOf(ho), valueComp: compOf(valueRows), valueDays: valueRows.length, valueIsPilot: pilot.length > 0,
+    };
+
+    // dump sites: latest observation per site decides its status
+    const dsAll = prep.sets.dumps;
+    const ds = dsAll.filter((r) => dbInDate(r, f));
+    const bySite = {};
+    ds.forEach((r, i) => { const id = dbHas(r.site) ? String(r.site).trim() : 'row-' + i; (bySite[id] = bySite[id] || []).push(r); });
+    const status = { New: 0, Increased: 0, Reduced: 0, Cleared: 0, Other: 0 };
+    Object.values(bySite).forEach((list) => {
+      list.sort((a, b) => (a.d || 0) - (b.d || 0));
+      const s = String(list[list.length - 1].status || '').trim();
+      const k = Object.keys(DB_STATUS).find((x) => dbSame(x, s)); status[k || 'Other']++;
+    });
+    const sites = Object.keys(bySite).length;
+    M.ds = { sites, observations: ds.length, total: dsAll.length, status, active: sites - status.Cleared, span: span(ds), revisited: Object.values(bySite).filter((l) => l.length > 1).length };
+
+    // interviews and weighed audit samples
+    M.iv = { n: prep.sets.interviews.filter((r) => dbInDate(r, f)).length };
+    const au = prep.sets.audits.filter((r) => dbInDate(r, f));
+    const auComp = {}; DB_CATS.forEach((c) => { auComp[c] = dbSum(au.map((r) => dbNum(r[c]) || 0)); });
+    M.au = { n: au.length, comp: auComp };
+    M.missing = prep.missing; M.tabs = prep.tabs;
+    return M;
+  }
+
+  // the older summary endpoint, reshaped so the same page can show it (no filters possible)
+  function dbModelFromLegacy(d) {
+    const pairs = (o) => Object.entries(o || {}).sort((a, b) => b[1] - a[1]);
+    const h = d.households || {}, a = d.audits || {}, ho = d.hostel || {}, mk = d.market || null;
+    const M = { mode: 'summary', filtered: false, legacySentences: d.summarySentences || {} };
+    M.hh = { n: h.n || 0, total: h.n || 0, segN: h.n || 0, pctSeg: h.pctSegregating === undefined ? null : h.pctSegregating, barriers: pairs(h.segregationBarriers),
+      nonSegN: dbSum(Object.values(h.segregationBarriers || {})), disposal: [], disposalN: 0, awSources: [], wards: 0, wtpN: 0, perPersonN: 0, awarenessN: 0 };
+    const seg = (mk && mk.segregation) || {};
+    const segCounts = { Fully: 0, Partly: 0, No: 0 };
+    Object.keys(seg).forEach((k) => { if (/^full/i.test(k)) segCounts.Fully += seg[k]; else if (/^part/i.test(k)) segCounts.Partly += seg[k]; else if (/^no/i.test(k)) segCounts.No += seg[k]; });
+    M.mk = mk ? { n: mk.n || 0, total: mk.n || 0, segRec: mk.segRecorded || 0, pctSeg: mk.segRecorded ? mk.segShops / mk.segRecorded : null, dispRec: mk.n || 0,
+      pctUd: mk.n ? mk.udShops / mk.n : null, pctUnsafe: mk.n ? mk.burnDumpShops / mk.n : null, pctKabadi: null, byMarket: [], segCounts,
+      disposal: pairs(mk.disposal), collection: pairs(mk.collection), collectionN: mk.n || 0, shopTypes: pairs(mk.shopTypes), mainWaste: [], mainWasteN: 0,
+      bands: {}, banded: 0, estLow: 0, estHigh: 0, estOpen: 0, access: { Easy: 0, Moderate: 0, Difficult: 0 }, accessN: 0, weighedN: 0, comp: {} }
+      : { n: 0, total: 0, byMarket: [], segCounts, disposal: [], collection: [], shopTypes: [], mainWaste: [], bands: {}, access: {}, comp: {} };
+    M.ho = { n: (ho.baselineDays || 0) + (ho.pilotDays || 0), total: (ho.baselineDays || 0) + (ho.pilotDays || 0), baseDays: ho.baselineDays || 0, pilotDays: ho.pilotDays || 0,
+      baseAvg: ho.baselineAvgPerCapitaKg === undefined ? null : ho.baselineAvgPerCapitaKg, pilotAvg: ho.pilotAvgPerCapitaKg === undefined ? null : ho.pilotAvgPerCapitaKg,
+      reduction: ho.pctReductionPerCapita === undefined ? null : ho.pctReductionPerCapita, compliance: ho.pilotAvgCompliance === undefined ? null : ho.pilotAvgCompliance,
+      baseGen: null, pilotGen: null, series: [], trend: null, comp: {}, valueComp: {}, valueDays: 0, legacyTrend: ho.trend || null };
+    M.ds = null;
+    M.iv = { n: (d.interviews || {}).n || 0 };
+    M.au = { n: a.n || 0, comp: {}, legacy: a };
+    M.missing = {}; M.tabs = {};
+    return M;
+  }
+
+  // --- building blocks
+  const dbEmpty = (t) => '<p class="db-empty">' + esc(t) + '</p>';
+  function dbCard(title, sub, body, note, cls) {
+    return '<div class="db-card' + (cls ? ' ' + cls : '') + '"><h4 class="ww-card-title">' + esc(title) + '</h4>' +
+      (sub ? '<p class="c-sub">' + esc(sub) + '</p>' : '') + body + (note ? '<p class="c-note">' + esc(note) + '</p>' : '') + '</div>';
+  }
+  function dbTile(label, value, sub, meter) {
+    return '<div class="db-tile"><span class="t-label">' + esc(label) + '</span><span class="t-value">' + value + '</span>' +
+      (sub ? '<span class="t-sub">' + esc(sub) + '</span>' : '') +
+      (meter !== undefined && meter !== null ? '<span class="db-meter" role="img" aria-label="' + Math.round(meter * 100) + ' percent of target"><span style="width:' + Math.min(100, Math.round(meter * 100)) + '%"></span></span>' : '') + '</div>';
+  }
+  // horizontal bars; the bar length is the share of `denom`, and every value is written out
+  function dbBars(items, denom, emptyText, unit) {
+    if (!items || !items.length || !denom) return dbEmpty(emptyText || 'No entries yet.');
+    return '<div class="db-bars">' + items.map(([label, count]) => {
+      const p = count / denom;
+      return '<div class="db-bar"><div class="b-row"><span class="b-label">' + esc(label) + '</span><span class="b-val"><b>' + fmtP(p) + '</b> · ' + fmtN(count, 1) + (unit ? ' ' + unit : '') + '</span></div>' +
+        '<div class="b-track"><span class="b-fill" style="width:' + Math.max(1, Math.min(100, p * 100)).toFixed(1) + '%"></span></div></div>';
+    }).join('') + '</div>';
+  }
+  function dbStack(parts, colours) {   // parts: [[label,count]]
+    const total = dbSum(parts.map((p) => p[1]));
+    if (!total) return dbEmpty('No entries yet.');
+    return '<div class="db-stack" role="img" aria-label="' + esc(parts.map((p) => p[0] + ' ' + fmtP(p[1] / total)).join(', ')) + '">' +
+      parts.map((p, i) => p[1] ? '<span style="flex:' + p[1] + ' 1 0;background:' + colours[i] + '"></span>' : '').join('') + '</div>' +
+      '<ul class="db-legend">' + parts.map((p, i) => '<li><i style="background:' + colours[i] + '"></i>' + esc(p[0]) + ' <span class="l-val">' + fmtP(p[1] / total) + ' · ' + p[1] + '</span></li>').join('') + '</ul>';
+  }
+  function dbMini(items) {   // [[label, valueHtml, sub]]
+    return '<div class="db-mini">' + items.map((it) => '<div><div class="m-label">' + esc(it[0]) + '</div><div class="m-value">' + it[1] + '</div>' + (it[2] ? '<div class="m-sub">' + esc(it[2]) + '</div>' : '') + '</div>').join('') + '</div>';
+  }
+  const dbSmall = (n) => (n > 0 && n < 10) ? ' Only ' + n + ' entr' + (n === 1 ? 'y' : 'ies') + ' — read with care.' : '';
+  const dbCompList = (comp) => { const t = dbSum(Object.values(comp || {})); return t > 0 ? DB_CATS.map((c) => [c, comp[c] || 0]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]) : []; };
+  const dbRange = (v, r) => v === null || v === undefined ? '' : (v < r[0] ? 'Below the range' : v > r[1] ? 'Above the range' : 'Within the range');
+
+  // --- render
+  function dbRender() {
+    const rowsMode = DBS.rowsReady && DBS.prep;
+    if (!rowsMode && !DBS.legacy) return;
+    const f = dbFilters();
+    const M = rowsMode ? dbModel(DBS.prep, f) : dbModelFromLegacy(DBS.legacy);
+    DBS.model = M;
+    const $ = (id) => document.getElementById(id);
+
+    // filters row state + summary line
+    ['fDate', 'fMarket', 'fWard', 'fFrom', 'fTo'].forEach((id) => { $(id).disabled = !rowsMode; });
+    $('fCustomWrap').hidden = $('fCustomWrap2').hidden = f.preset !== 'custom';
+    $('fClear').hidden = !M.filtered;
+    const notice = $('dbNotice');
+    if (!rowsMode) {
+      notice.hidden = false;
+      notice.textContent = 'Showing the summary view. Filters, market comparison and daily charts switch on once Dashboard.gs is added to the Apps Script project and redeployed.';
+    } else notice.hidden = true;
+    const parts = [];
+    if (f.preset === '7' || f.preset === '30') parts.push('last ' + f.preset + ' days');
+    if (f.preset === 'custom' && (f.from || f.to)) parts.push((f.from ? 'from ' + dbDay(f.from) : '') + (f.from && f.to ? ' ' : '') + (f.to ? 'to ' + dbDay(f.to) : ''));
+    if (f.market) parts.push('market: ' + f.market);
+    if (f.ward) parts.push('ward: ' + f.ward);
+    const summary = rowsMode ? (parts.length ? 'Showing ' + parts.join(' · ') + '. Market applies to shops; ward applies to households and shops; the period applies to everything.' : 'Showing all entries.') : '';
+    $('dbFilterSummary').textContent = summary;
+    $('dbPrintMeta').textContent = 'Printed ' + dbDay(new Date()) + (parts.length ? ' · ' + parts.join(' · ') : ' · all entries');
+
+    const hh = M.hh, mk = M.mk, ho = M.ho, ds = M.ds;
+    const nNote = (n, total, word) => rowsMode ? (M.filtered && total !== n ? n + ' of ' + total + ' ' + word : n + ' ' + word) : n + ' ' + word;
+    $('dbHhN').textContent = nNote(hh.n, hh.total, 'households');
+    $('dbMkN').textContent = nNote(mk.n, mk.total, 'shops');
+    $('dbHoN').textContent = ho.n + ' day' + (ho.n === 1 ? '' : 's') + ' logged';
+    $('dbDsN').textContent = ds ? ds.sites + ' site' + (ds.sites === 1 ? '' : 's') : '';
+
+    // ---- at a glance
+    const tiles = [];
+    tiles.push(dbTile('Households surveyed', fmtN(hh.n, 0), M.filtered ? 'in this selection' : 'Target ' + DB_HOUSEHOLD_TARGET[0] + '–' + DB_HOUSEHOLD_TARGET[1], M.filtered ? null : hh.n / DB_HOUSEHOLD_TARGET[0]));
+    tiles.push(dbTile('Shops surveyed', fmtN(mk.n, 0), mk.byMarket && mk.byMarket.length ? 'across ' + mk.byMarket.length + ' market' + (mk.byMarket.length === 1 ? '' : 's') : ''));
+    tiles.push(dbTile('Households segregating', fmtP(hh.pctSeg), hh.segN ? 'of ' + hh.segN + ' that answered' : 'No answers yet'));
+    tiles.push(dbTile('Shops segregating', fmtP(mk.pctSeg), mk.segRec ? 'fully or partly, of ' + mk.segRec : 'No answers yet'));
+    tiles.push(dbTile('Hostel waste to disposal', ho.reduction === null || ho.reduction === undefined ? '–' : (ho.reduction >= 0 ? '−' : '+') + Math.abs(Math.round(ho.reduction * 100)) + '%',
+      ho.reduction === null || ho.reduction === undefined ? 'Needs baseline and pilot days' : 'per resident, baseline to pilot'));
+    if (ds) tiles.push(dbTile('Dump sites still active', fmtN(ds.active, 0) + ' <small>of ' + ds.sites + '</small>', ds.status.Cleared + ' cleared'));
+    tiles.push(dbTile('Interviews', fmtN(M.iv.n, 0), 'stakeholders'));
+    $('dbTiles').innerHTML = tiles.join('');
+
+    // ---- what the numbers say
+    const say = [];
+    if (hh.segN >= 5 && hh.pctSeg !== null) say.push('<b>' + fmtP(hh.pctSeg) + '</b> of the ' + hh.segN + ' households surveyed segregate their waste at source. The rules expect every household to.');
+    if (hh.disposalN >= 5 && hh.pctUnsafe !== null) say.push('<b>' + fmtP(hh.pctUnsafe) + '</b> of households get rid of waste by open dumping, burning or dumping by the river.');
+    if (hh.nonSegN >= 5 && hh.barriers.length) say.push('The most common reason for not segregating is <b>“' + esc(hh.barriers[0][0]) + '”</b> — ' + hh.barriers[0][1] + ' of ' + hh.nonSegN + ' households.');
+    if (hh.wtpN >= 5 && hh.pctWtp !== null) say.push('<b>' + fmtP(hh.pctWtp) + '</b> of households say they would pay for a collection service.');
+    if (mk.dispRec >= 5 && mk.pctUd !== null) say.push('<b>' + fmtP(mk.pctUd) + '</b> of ' + mk.dispRec + ' shops hand waste to UD&amp;PA collection; <b>' + fmtP(mk.pctUnsafe) + '</b> burn it or dump it in the open, a river or a drain.');
+    if (mk.dispRec >= 5 && mk.pctKabadi) say.push('<b>' + fmtP(mk.pctKabadi) + '</b> of shops already sell material to a kabadi — waste that is already earning money.');
+    if (mk.banded >= 5) say.push('The ' + mk.banded + ' shops with a waste band recorded produce an estimated <b>' + fmtN(mk.estLow, 0) + '–' + fmtN(mk.estHigh, 0) + (mk.estOpen ? '+' : '') + ' kg a day</b> between them.');
+    if (ho.baseAvg !== null && ho.pilotAvg !== null && ho.baseAvg !== undefined && ho.pilotAvg !== undefined && ho.reduction !== null) {
+      say.push('Hostel waste sent for disposal went from <b>' + fmtN(ho.baseAvg, 2) + ' to ' + fmtN(ho.pilotAvg, 2) + ' kg</b> per resident per day (' + Math.abs(Math.round(ho.reduction * 100)) + '% ' + (ho.reduction >= 0 ? 'lower' : 'higher') + ') after segregation started.');
+    }
+    if (ds && ds.sites > 0) say.push('<b>' + ds.active + ' of ' + ds.sites + '</b> recorded dump sites are still active; ' + ds.status.Cleared + ' ' + (ds.status.Cleared === 1 ? 'has' : 'have') + ' been cleared.');
+    if (!rowsMode) ['benchmark', 'dumpSites'].forEach((k) => { const s = M.legacySentences[k]; if (s && s !== '–') say.push(esc(s)); });
+    $('dbFindings').innerHTML = say.length ? say.map((s) => '<li>' + s + '</li>').join('') : '<li>' + (M.filtered ? 'Not enough entries in this selection yet to draw a finding.' : 'Findings appear here once at least five entries are in.') + '</li>';
+
+    // ---- reference values
+    const bench = [];
+    const segGap = (v) => v === null || v === undefined ? '' : Math.round((1 - v) * 100) + ' points short';
+    bench.push(['Households segregating at source', fmtP(hh.pctSeg), '100%', segGap(hh.pctSeg), DB_BENCH_SEG_SRC]);
+    bench.push(['Shops segregating, fully or partly', fmtP(mk.pctSeg), '100%', segGap(mk.pctSeg), DB_BENCH_SEG_SRC]);
+    const rng = DB_BENCH_PER_CAPITA[0] + '–' + DB_BENCH_PER_CAPITA[1] + ' kg';
+    if (rowsMode) {
+      bench.push(['Household waste per person per day (own estimate)', hh.kgPerPerson === null ? '–' : fmtN(hh.kgPerPerson, 2) + ' kg', rng, dbRange(hh.kgPerPerson, DB_BENCH_PER_CAPITA), DB_BENCH_PER_CAPITA_SRC]);
+      const g = ho.pilotGen !== null && ho.pilotGen !== undefined ? ho.pilotGen : ho.baseGen;
+      bench.push(['Hostel waste generated per resident per day', g === null || g === undefined ? '–' : fmtN(g, 2) + ' kg', rng, dbRange(g === undefined ? null : g, DB_BENCH_PER_CAPITA), DB_BENCH_PER_CAPITA_SRC]);
+    }
+    $('dbBench').innerHTML = '<thead><tr><th>Measure</th><th class="num">WasteWise data</th><th class="num">Reference</th><th>Reading</th><th>Source</th></tr></thead><tbody>' +
+      bench.map((b) => '<tr><td>' + esc(b[0]) + '</td><td class="num"><b>' + esc(b[1]) + '</b></td><td class="num">' + esc(b[2]) + '</td><td>' + esc(b[3]) + '</td><td class="src">' + esc(b[4]) + '</td></tr>').join('') + '</tbody>';
+
+    // ---- households
+    const H = [];
+    if (rowsMode) {
+      H.push(dbCard('Household profile', '', dbMini([
+        ['People per household', fmtN(hh.avgSize, 1)],
+        ['Waste per household', hh.kgPerHousehold === null ? '–' : fmtN(hh.kgPerHousehold, 1) + ' <small>kg/day</small>'],
+        ['Waste per person', hh.kgPerPerson === null ? '–' : fmtN(hh.kgPerPerson, 2) + ' <small>kg/day</small>', hh.perPersonN ? 'from ' + hh.perPersonN + ' households' : ''],
+        ['Would pay for collection', fmtP(hh.pctWtp), hh.wtpN ? 'of ' + hh.wtpN : ''],
+        ['Awareness score', hh.awarenessAvg === null ? '–' : fmtN(hh.awarenessAvg, 1) + ' <small>/ 5</small>', hh.awarenessN ? 'from ' + hh.awarenessN : ''],
+        ['Wards covered', fmtN(hh.wards, 0)],
+      ]), 'Waste figures are the household’s own estimate, not weighed.' + dbSmall(hh.n)));
+      H.push(dbCard('How households get rid of waste', 'Main method, share of households', dbBars(hh.disposal, hh.disposalN, 'No household entries in this selection.')));
+    }
+    H.push(dbCard('Why households do not segregate', hh.nonSegN ? 'Share of the ' + hh.nonSegN + ' households that do not segregate' : '', dbBars(hh.barriers, hh.nonSegN, 'No households reporting “No” to segregation yet.')));
+    if (rowsMode) H.push(dbCard('Where awareness came from', 'Share of households', dbBars(hh.awSources, dbSum(hh.awSources.map((x) => x[1])), 'No answers yet.')));
+    $('dbHouseholds').innerHTML = H.join('');
+
+    // ---- markets
+    const K = [];
+    if (!mk.n) K.push(dbCard('Market survey', '', dbEmpty(M.filtered ? 'No shops match this selection.' : 'No market survey entries yet.'), '', 'db-wide'));
+    else {
+      if (mk.byMarket.length) {
+        K.push(dbCard('Market by market', 'Share of the shops that answered each question', '<div class="db-table-wrap"><table class="db-table"><thead><tr><th>Market</th><th class="num">Shops</th><th class="num">Segregate</th><th class="num">Use UD&amp;PA</th><th class="num">Burn or dump</th><th class="num">Sell to kabadi</th></tr></thead><tbody>' +
+          mk.byMarket.map((r) => '<tr><td>' + esc(r.market) + '</td><td class="num">' + r.n + '</td><td class="num">' + fmtP(r.pctSeg) + '</td><td class="num">' + fmtP(r.pctUd) + '</td><td class="num">' + fmtP(r.pctUnsafe) + '</td><td class="num">' + fmtP(r.pctKabadi) + '</td></tr>').join('') +
+          (mk.byMarket.length > 1 ? '<tr><td><b>All shown</b></td><td class="num"><b>' + mk.n + '</b></td><td class="num"><b>' + fmtP(mk.pctSeg) + '</b></td><td class="num"><b>' + fmtP(mk.pctUd) + '</b></td><td class="num"><b>' + fmtP(mk.pctUnsafe) + '</b></td><td class="num"><b>' + fmtP(mk.pctKabadi) + '</b></td></tr>' : '') +
+          '</tbody></table></div>', '', 'db-wide'));
+      }
+      K.push(dbCard('Do shops segregate?', '', dbStack([['Fully', mk.segCounts.Fully], ['Partly', mk.segCounts.Partly], ['No', mk.segCounts.No]], DB_RAMP3)));
+      K.push(dbCard('Where shop waste goes', 'Share of shops; a shop can use more than one route', dbBars(mk.disposal, mk.dispRec, 'No answers yet.')));
+      K.push(dbCard('How often waste is collected', 'Share of shops', dbBars(mk.collection, mk.collectionN, 'No answers yet.')));
+      if (rowsMode) {
+        const bandItems = Object.keys(DB_BANDS).filter((b) => mk.bands[b]).map((b) => [DB_BANDS[b][2] + ' a day', mk.bands[b]]);
+        K.push(dbCard('How much waste a shop makes', mk.banded ? 'Shops in each daily band (' + mk.banded + ' with a band recorded)' : '', dbBars(bandItems, mk.banded, 'No waste bands recorded yet.'),
+          mk.banded ? 'Estimated total for these shops: ' + fmtN(mk.estLow, 0) + '–' + fmtN(mk.estHigh, 0) + (mk.estOpen ? '+' : '') + ' kg a day. It is a range because shops were placed in bands, not weighed.' : ''));
+        K.push(dbCard('Main kinds of waste', 'Share of shops naming each kind', dbBars(mk.mainWaste, mk.mainWasteN, 'No answers yet.')));
+      }
+      K.push(dbCard('Types of shop', 'Share of shops surveyed', dbBars(mk.shopTypes, mk.n, 'No answers yet.')));
+      if (rowsMode && mk.accessN) K.push(dbCard('Can a collection vehicle reach the shop?', '', dbStack([['Easy', mk.access.Easy], ['Moderate', mk.access.Moderate], ['Difficult', mk.access.Difficult]], DB_RAMP3)));
+      if (rowsMode && mk.weighedN) K.push(dbCard('Weighed shop samples', mk.weighedN + ' shop' + (mk.weighedN === 1 ? '' : 's') + ' weighed and sorted, share by weight', dbBars(dbCompList(mk.comp), dbSum(Object.values(mk.comp)), '', 'kg')));
+    }
+    $('dbMarket').innerHTML = K.join('');
+
+    // ---- hostel pilot
+    const O = [];
+    if (!ho.n) O.push(dbCard('Hostel pilot', '', dbEmpty(M.filtered ? 'No hostel days in this period.' : 'Log baseline and pilot days in Hostel Log to see the comparison.'), '', 'db-wide'));
+    else {
+      O.push(dbCard('Baseline against pilot', 'Waste sent for disposal, per resident per day', dbMini([
+        ['Baseline', ho.baseAvg === null ? '–' : fmtN(ho.baseAvg, 2) + ' <small>kg</small>', ho.baseDays + ' day' + (ho.baseDays === 1 ? '' : 's')],
+        ['Pilot', ho.pilotAvg === null ? '–' : fmtN(ho.pilotAvg, 2) + ' <small>kg</small>', ho.pilotDays + ' day' + (ho.pilotDays === 1 ? '' : 's')],
+        ['Change', ho.reduction === null ? '–' : (ho.reduction >= 0 ? '−' : '+') + Math.abs(Math.round(ho.reduction * 100)) + '%', ho.reduction === null ? '' : (ho.reduction >= 0 ? 'less sent to disposal' : 'more sent to disposal')],
+        ['Residents segregating', fmtP(ho.compliance), 'average on pilot days'],
+      ]), '', 'db-wide'));
+      if (rowsMode && ho.series.length) {
+        const rowsHtml = ho.series.map((r) => '<tr><td>' + esc(dbDay(r.d)) + '</td><td>' + r.phase + '</td><td class="num">' + fmtN(r.perCapita, 3) + '</td></tr>').join('');
+        O.push(dbCard('Day by day', 'Waste sent for disposal, kg per resident per day', '<div class="db-chart"><canvas id="dbHostelChart" role="img" aria-label="Line chart of hostel waste sent for disposal per resident per day, baseline and pilot"></canvas></div>' +
+          '<details class="db-data"><summary>Show the daily figures</summary><div class="db-table-wrap"><table class="db-table"><thead><tr><th>Date</th><th>Phase</th><th class="num">kg per resident</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div></details>',
+          ho.trend ? 'The dashed line continues the pilot days in a straight line for ' + DB_PROJECTION_DAYS + ' more days. It is a simple projection, not a forecast.' : 'A projection line appears once three pilot days are logged.', 'db-wide'));
+      } else if (!rowsMode && ho.legacyTrend) {
+        O.push(dbCard('Short-range projection', '', dbMini([['Day ' + ho.legacyTrend.projectedDay + ' (projected)', fmtN(ho.legacyTrend.projectedPerCapitaKg, 2) + ' <small>kg</small>', 'straight line from pilot days']])));
+      }
+      if (rowsMode) {
+        const comp = dbCompList(ho.comp);
+        O.push(dbCard('What the hostel throws away', 'Share by weight, all logged days', dbBars(comp, dbSum(Object.values(ho.comp)), 'No category weights logged yet.', 'kg')));
+        O.push('<div class="db-card" id="dbValueCard"></div>');
+      }
+    }
+    $('dbHostel').innerHTML = O.join('');
+    if (rowsMode && ho.n) dbRenderValue();
+    dbDrawHostelChart();
+
+    // ---- dump sites
+    const D = [];
+    if (!ds) D.push(dbCard('Dump sites', '', dbEmpty('Open Dump Sites Map for the current list. Status counts appear here once Dashboard.gs is installed.'), '', 'db-wide'));
+    else if (!ds.sites) D.push(dbCard('Dump sites', '', dbEmpty(M.filtered ? 'No dump site reports in this period.' : 'No dump sites reported yet.'), '', 'db-wide'));
+    else {
+      const st = Object.keys(DB_STATUS).map((k) => [k, ds.status[k]]);
+      D.push(dbCard('Latest status of each site', ds.sites + ' sites, ' + ds.observations + ' visits recorded', '<div class="db-bars">' + st.map(([k, c]) => {
+        const p = c / ds.sites;
+        return '<div class="db-bar"><div class="b-row"><span class="b-label db-status"><i style="background:' + DB_STATUS[k][0] + ';color:' + DB_STATUS[k][1] + '">' + DB_STATUS[k][2] + '</i>' + k + '</span><span class="b-val"><b>' + c + '</b> · ' + fmtP(p) + '</span></div>' +
+          '<div class="b-track">' + (c ? '<span class="b-fill" style="width:' + Math.max(1, p * 100).toFixed(1) + '%;background:' + DB_STATUS[k][0] + '"></span>' : '') + '</div></div>';
+      }).join('') + '</div>', ds.status.Other ? ds.status.Other + ' site(s) have a status the dashboard does not recognise.' : 'Same letters and colours as the pins on the Dump Sites Map.'));
+      D.push(dbCard('Follow-up', '', dbMini([
+        ['Still active', fmtN(ds.active, 0), 'new, increased or reduced'],
+        ['Cleared', fmtN(ds.status.Cleared, 0)],
+        ['Revisited', fmtN(ds.revisited, 0), 'sites with more than one visit'],
+      ])));
+    }
+    $('dbDumps').innerHTML = D.join('');
+
+    // ---- data check and method
+    const C = [];
+    if (rowsMode) {
+      const label = { households: 'Household survey', market: 'Market survey', hostel: 'Hostel log', dumps: 'Dump sites', interviews: 'Interviews', audits: 'Waste audit' };
+      const cnt = { households: [hh.n, hh.total, hh.span], market: [mk.n, mk.total, mk.span], hostel: [ho.n, ho.total, ho.span], dumps: [ds.observations, ds.total, ds.span], interviews: [M.iv.n, DBS.prep.sets.interviews.length, null], audits: [M.au.n, DBS.prep.sets.audits.length, null] };
+      C.push('<div class="db-table-wrap"><table class="db-table"><thead><tr><th>Data</th><th>Sheet tab</th><th class="num">Entries shown</th><th class="num">In the sheet</th><th>Dates</th></tr></thead><tbody>' +
+        Object.keys(label).map((k) => '<tr><td>' + label[k] + '</td><td>' + esc(M.tabs[k] ? M.tabs[k].join(', ') : 'not found') + '</td><td class="num">' + cnt[k][0] + '</td><td class="num">' + cnt[k][1] + '</td><td>' + (cnt[k][2] ? esc(dbDayShort(cnt[k][2][0]) + ' – ' + dbDay(cnt[k][2][1])) : '') + '</td></tr>').join('') + '</tbody></table></div>');
+      const miss = Object.keys(M.missing).filter((k) => M.tabs[k] && M.missing[k].length);
+      if (miss.length) C.push('<p style="margin-top:12px;"><b>Columns the dashboard could not find</b> (the parts that use them stay empty):</p><ul>' + miss.map((k) => '<li>' + label[k] + ': ' + esc(M.missing[k].join(', ')) + '</li>').join('') + '</ul>');
+    }
+    C.push('<p style="margin-top:12px;"><b>How to read these numbers</b></p><ul>' +
+      '<li>Household answers are what residents told the surveyor. Their daily waste is their own estimate, not a weighed amount.</li>' +
+      '<li>Shop waste comes from bands, so totals are given as a range.</li>' +
+      '<li>Percentages leave out entries where the question was not answered. On fewer than ten entries, treat them as an early signal only.</li>' +
+      '<li>The hostel projection is a straight line through the pilot days. It does not predict the town.</li>' +
+      '<li>Phone numbers, names, shop names, photos and GPS points are not sent to this page.</li></ul>' +
+      '<p><b>Reference values</b></p><ul><li>Segregation: ' + esc(DB_BENCH_SEG_SRC) + '.</li><li>Waste per person, ' + rng + ' a day: ' + esc(DB_BENCH_PER_CAPITA_SRC) + '.</li>' +
+      '<li>Household target of ' + DB_HOUSEHOLD_TARGET[0] + '–' + DB_HOUSEHOLD_TARGET[1] + ' is the project’s own plan.</li></ul>');
+    $('dbCheck').innerHTML = C.join('');
+  }
+
+  // "Value in the waste": measured hostel kg x rates the team enters from local scrap dealers
+  function dbRates() { try { return JSON.parse(localStorage.getItem('ww_rates') || '{}') || {}; } catch (e) { return {}; } }
+  function dbRenderValue() {
+    const card = document.getElementById('dbValueCard'), ho = DBS.model && DBS.model.ho;
+    if (!card || !ho) return;
+    const rates = dbRates();
+    const days = ho.valueDays || 0;
+    const rows = DB_RECYCLABLE.map((c) => { const kg = ho.valueComp[c] || 0, r = dbNum(rates[c]); return { c, kg, r, v: r !== null ? kg * r : null }; });
+    const anyRate = rows.some((x) => x.r !== null);
+    const total = dbSum(rows.map((x) => x.v || 0));
+    const organic = ho.valueComp.Organic || 0;
+    const scope = ho.valueIsPilot ? days + ' pilot day' + (days === 1 ? '' : 's') : days + ' logged day' + (days === 1 ? '' : 's');
+    let html = '<h4 class="ww-card-title">Value in the waste</h4><p class="c-sub">Hostel, ' + esc(scope) + ' — weighed kilograms × the rate you enter</p>';
+    html += '<div class="db-table-wrap"><table class="db-table"><thead><tr><th>Material</th><th class="num">kg</th><th class="num">₹ per kg</th><th class="num">Value</th></tr></thead><tbody>' +
+      rows.map((x) => '<tr><td>' + x.c + '</td><td class="num">' + fmtN(x.kg, 1) + '</td><td class="num">' + (x.r === null ? '–' : fmtN(x.r, 2)) + '</td><td class="num">' + (x.v === null ? '–' : '₹' + fmtN(x.v, 0)) + '</td></tr>').join('') +
+      '<tr><td><b>Recyclables</b></td><td class="num"><b>' + fmtN(dbSum(rows.map((x) => x.kg)), 1) + '</b></td><td></td><td class="num"><b>' + (anyRate ? '₹' + fmtN(total, 0) : '–') + '</b></td></tr></tbody></table></div>';
+    html += '<p class="c-note">' + (anyRate && days ? 'At this pace: about <b>₹' + fmtN(total / days * 30, 0) + ' a month</b> from the hostel alone. ' : '') +
+      (organic > 0 ? fmtN(organic, 1) + ' kg of food and other organic waste could go to compost instead of the dump.' : '') + '</p>';
+    html += '<div class="db-rates db-rates-edit">' + DB_RECYCLABLE.map((c) => '<div><label for="rate-' + c + '">' + c + ' ₹/kg</label><input type="number" min="0" step="0.5" inputmode="decimal" id="rate-' + c + '" data-rate="' + c + '" value="' + (dbNum(rates[c]) === null ? '' : esc(rates[c])) + '"></div>').join('') + '</div>' +
+      '<p class="c-note db-rates-edit">Enter the prices local scrap dealers pay. They are saved on this device only.</p>';
+    card.innerHTML = html;
+    card.querySelectorAll('input[data-rate]').forEach((inp) => inp.addEventListener('change', () => {
+      const r = dbRates(); if (inp.value === '') delete r[inp.dataset.rate]; else r[inp.dataset.rate] = inp.value;
+      try { localStorage.setItem('ww_rates', JSON.stringify(r)); } catch (e) { /* private mode: keep for this view only */ }
+      dbRenderValue();
+    }));
+  }
+
+  // hostel day-by-day line chart (Chart.js, loaded only when needed)
+  async function dbDrawHostelChart() {
+    if (DBS.chart) { DBS.chart.destroy(); DBS.chart = null; }
+    const canvas = document.getElementById('dbHostelChart'), ho = DBS.model && DBS.model.ho;
+    if (!canvas || !ho || !ho.series.length) return;
+    try { await ensureChartJsLoaded(); } catch (e) { canvas.parentNode.innerHTML = dbEmpty('The chart could not load (no connection). The daily figures are listed below.'); return; }
+    if (!document.body.contains(canvas)) return;   // the page was re-rendered while Chart.js loaded
+    const first = ho.series[0].d, last = ho.trend ? ho.trend.to.d : ho.series[ho.series.length - 1].d;
+    const days = [];   // every calendar day, so gaps and the projection keep their true spacing
+    for (let d = new Date(first); d <= last && days.length < 400; d.setDate(d.getDate() + 1)) days.push(dbIso(d));
+    const at = (phase) => days.map((iso) => { const hit = ho.series.filter((r) => r.phase === phase && dbIso(r.d) === iso); return hit.length ? dbAvg(hit.map((r) => r.perCapita)) : null; });
+    const sets = [];
+    if (ho.baseDays) sets.push({ label: 'Baseline', data: at('Baseline'), borderColor: DB_C_ORANGE, backgroundColor: DB_C_ORANGE });
+    if (ho.pilotDays) sets.push({ label: 'Pilot', data: at('Pilot'), borderColor: DB_C_GREEN, backgroundColor: DB_C_GREEN });
+    if (ho.trend) sets.push({ label: 'Projection', data: days.map((iso) => iso === dbIso(ho.trend.from.d) ? ho.trend.from.v : iso === dbIso(ho.trend.to.d) ? ho.trend.to.v : null), borderColor: DB_C_GREEN, backgroundColor: '#ffffff', borderDash: [6, 5], spanGaps: true, pointStyle: 'circle' });
+    sets.forEach((s) => Object.assign(s, { borderWidth: 2, tension: 0, spanGaps: true, pointRadius: 4, pointHoverRadius: 6, pointBorderColor: s.label === 'Projection' ? DB_C_GREEN : '#ffffff', pointBorderWidth: 2 }));
+    const ink = '#5c6b64', family = getComputedStyle(document.body).fontFamily;
+    DBS.chart = new Chart(canvas, {
+      type: 'line',
+      data: { labels: days.map((iso) => dbDayShort(dbDate(iso))), datasets: sets },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', align: 'start', onClick: null, labels: { color: '#16211c', usePointStyle: true, boxWidth: 28, font: { family, size: 13 },
+            generateLabels: (chart) => chart.data.datasets.map((d, i) => ({ text: d.label, datasetIndex: i, pointStyle: 'line', strokeStyle: d.borderColor, fillStyle: d.borderColor, lineWidth: 2.5, lineDash: d.borderDash || [], fontColor: '#16211c' })) } },
+          tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + fmtN(c.parsed.y, 3) + ' kg per resident' } },
+        },
+        scales: {
+          x: { grid: { display: false }, border: { color: '#c9cfc7' }, ticks: { color: ink, maxRotation: 0, autoSkip: true, font: { family, size: 12 } } },
+          y: { beginAtZero: true, grid: { color: '#e9ece6' }, border: { display: false }, ticks: { color: ink, font: { family, size: 12 } }, title: { display: true, text: 'kg per resident per day', color: ink, font: { family, size: 12 } } },
+        },
+      },
+    });
+  }
+
+  // --- loading
+  function dbStatus(text) { document.getElementById('lastUpdated').textContent = text; }
   async function loadDashboard() {
-    document.getElementById('lastUpdated').textContent = 'Loading...';
-    if (WEB_APP_URL.includes('PASTE_YOUR')) {
-      document.getElementById('lastUpdated').textContent = 'Setup needed: paste the Apps Script URL into index.html.';
-      return;
-    }
-    try {
-      await ensureChartJsLoaded();
-      const data = await jsonp(WEB_APP_URL + '?action=dashboard');
-      document.getElementById('lastUpdated').textContent = 'Updated ' + new Date(data.generatedAt).toLocaleString();
-
-      document.getElementById('s-hh-n').textContent = data.households.n;
-      document.getElementById('s-audit-n').textContent = data.audits.n;
-      document.getElementById('s-hh-seg').textContent = pct(data.households.pctSegregating);
-      document.getElementById('s-int-n').textContent = data.interviews.n;
-      document.getElementById('s-reduction').textContent = pct(data.hostel.pctReductionPerCapita);
-      document.getElementById('s-compliance').textContent = pct(data.hostel.pilotAvgCompliance);
-
-      // Progress-to-target (targets are planning constants, not sheet-derived)
-      const HOUSEHOLD_TARGET = [60, 100];
-      const AUDIT_TARGET = [15, 20];
-      document.getElementById('s-hh-progress').textContent =
-        `${data.households.n} of ${HOUSEHOLD_TARGET[0]}–${HOUSEHOLD_TARGET[1]} target (${Math.min(100, Math.round(data.households.n / HOUSEHOLD_TARGET[0] * 100))}%)`;
-      document.getElementById('s-audit-progress').textContent =
-        `${data.audits.n} of ${AUDIT_TARGET[0]}–${AUDIT_TARGET[1]}+ target`;
-
-      // Barrier breakdown
-      const barrierDiv = document.getElementById('barrierBreakdown');
-      const barrierEmpty = document.getElementById('barrierEmpty');
-      const barriers = data.households.segregationBarriers || {};
-      const barrierEntries = Object.entries(barriers);
-      if (barrierEntries.length === 0) {
-        barrierEmpty.style.display = 'block';
-        barrierDiv.innerHTML = '';
-      } else {
-        barrierEmpty.style.display = 'none';
-        const total = barrierEntries.reduce((s, [, c]) => s + c, 0);
-        barrierDiv.innerHTML = barrierEntries
-          .sort((a, b) => b[1] - a[1])
-          .map(([label, count]) => {
-            const p = Math.round(count / total * 100);
-            return `<div class="barrier-row">
-              <div class="barrier-label">${label} — ${count} (${p}%)</div>
-              <div class="barrier-bar-track"><div class="barrier-bar-fill" style="width:${p}%"></div></div>
-            </div>`;
-          }).join('');
-      }
-
-      // Market survey card
-      if (data.market) {
-        const mk = data.market;
-        const mkEmpty = document.getElementById('mkEmpty');
-        document.getElementById('mk-n').textContent = mk.n;
-        document.getElementById('mk-seg').textContent = mk.segRecorded ? pct(mk.segShops / mk.segRecorded) : '–';
-        document.getElementById('mk-ud').textContent = mk.n ? pct(mk.udShops / mk.n) : '–';
-        document.getElementById('mk-burn').textContent = mk.n ? pct(mk.burnDumpShops / mk.n) : '–';
-        mkEmpty.style.display = mk.n ? 'none' : 'block';
-        renderBars('mkSegBars', mk.segregation, mk.n);
-        renderBars('mkDispBars', mk.disposal, mk.n);
-        renderBars('mkCollBars', mk.collection, mk.n);
-        renderBars('mkTypeBars', mk.shopTypes, mk.n);
-      }
-
-      // Auto-written summary sentences
-      const s = data.summarySentences || {};
-      document.getElementById('sentence-baseline').textContent = s.baselineVsPilot || '–';
-      document.getElementById('sentence-benchmark').textContent = s.benchmark || '–';
-      document.getElementById('sentence-dumpsites').textContent = s.dumpSites || '–';
-
-      // Composition chart
-      const compEmpty = document.getElementById('compositionEmpty');
-      if (data.audits.n > 0 && data.audits.avgPctOrganic !== null) {
-        compEmpty.style.display = 'none';
-        const organic = data.audits.avgPctOrganic || 0;
-        const recyclable = data.audits.avgPctRecyclable || 0;
-        const other = Math.max(0, 1 - organic - recyclable);
-        if (compositionChart) compositionChart.destroy();
-        compositionChart = new Chart(document.getElementById('chartComposition'), {
-          type: 'doughnut',
-          data: {
-            labels: ['Organic/Wet', 'Recyclable (plastic/paper/glass/metal)', 'Other'],
-            datasets: [{ data: [organic, recyclable, other], backgroundColor: ['#2E5339', '#8C6D3F', '#C9C2AE'] }],
-          },
-          options: { plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } } },
-        });
-      } else {
-        compEmpty.style.display = 'block';
-        if (compositionChart) { compositionChart.destroy(); compositionChart = null; }
-      }
-
-      // Hostel baseline vs pilot chart
-      const hostelEmpty = document.getElementById('hostelEmpty');
-      if (data.hostel.baselineDays > 0 || data.hostel.pilotDays > 0) {
-        hostelEmpty.style.display = 'none';
-        if (hostelChart) hostelChart.destroy();
-        hostelChart = new Chart(document.getElementById('chartHostel'), {
-          type: 'bar',
-          data: {
-            labels: ['Baseline', 'Pilot'],
-            datasets: [{
-              label: 'Avg per-capita disposal (kg/day)',
-              data: [data.hostel.baselineAvgPerCapitaKg || 0, data.hostel.pilotAvgPerCapitaKg || 0],
-              backgroundColor: ['#8C6D3F', '#2E5339'],
-            }],
-          },
-          options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } },
-        });
-      } else {
-        hostelEmpty.style.display = 'block';
-        if (hostelChart) { hostelChart.destroy(); hostelChart = null; }
-      }
-
-      // Short-range trend chart
-      const trendEmpty = document.getElementById('trendEmpty');
-      if (data.hostel.trend) {
-        trendEmpty.style.display = 'none';
-        if (trendChart) trendChart.destroy();
-        const t = data.hostel.trend;
-        trendChart = new Chart(document.getElementById('chartTrend'), {
-          type: 'line',
-          data: {
-            labels: ['Now', `Day ${t.projectedDay} (projected)`],
-            datasets: [{
-              label: 'Per-capita disposal (kg/day)',
-              data: [data.hostel.pilotAvgPerCapitaKg || 0, t.projectedPerCapitaKg],
-              borderColor: '#2E5339', backgroundColor: '#2E5339',
-              borderDash: [0], pointRadius: 5, tension: 0,
-            }],
-          },
-          options: {
-            plugins: { legend: { display: false } },
-            scales: { y: { beginAtZero: true } },
-          },
-        });
-      } else {
-        trendEmpty.style.display = 'block';
-        if (trendChart) { trendChart.destroy(); trendChart = null; }
-      }
-    } catch (err) {
-      document.getElementById('lastUpdated').textContent = 'Could not load — check the deployment URL and try again.';
-    }
+    if (WEB_APP_URL.includes('PASTE_YOUR')) { dbStatus('Setup needed: paste the Apps Script URL into index.html.'); return; }
+    if (DBS.loading) return;
+    DBS.loading = true;
+    dbStatus('Loading…');
+    document.getElementById('dbBody').classList.add('db-loading');   // keep the last view on screen while it reloads
+    const done = (when) => { dbStatus('Updated ' + new Date(when || Date.now()).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })); document.getElementById('dbBody').classList.remove('db-loading'); };
+    const rowsP = jsonp(WEB_APP_URL + '?action=dashboardData').then((raw) => {
+      if (!raw || !raw.sheets) return false;
+      DBS.raw = raw; DBS.prep = dbPrepare(raw); DBS.rowsReady = true;
+      dbFillFilterOptions(DBS.prep); dbRender(); done(raw.generatedAt);
+      return true;
+    }).catch(() => false);
+    // until Dashboard.gs is installed, the older summary fills the page instead
+    const legacyP = DBS.rowsReady ? Promise.resolve(false) : jsonp(WEB_APP_URL + '?action=dashboard').then((d) => {
+      if (!d || !d.households) return false;
+      DBS.legacy = d;
+      if (!DBS.rowsReady) { dbRender(); done(d.generatedAt); }
+      return true;
+    }).catch(() => false);
+    const [a, b] = await Promise.all([rowsP, legacyP]);
+    DBS.loading = false;
+    if (!a && !b && !DBS.rowsReady && !DBS.legacy) { dbStatus('Could not load — check your connection and press Refresh.'); document.getElementById('dbBody').classList.remove('db-loading'); }
+    else if (!a && !b) { dbStatus('Could not refresh — showing the last loaded figures.'); document.getElementById('dbBody').classList.remove('db-loading'); }
   }
 
+  ['fDate', 'fMarket', 'fWard', 'fFrom', 'fTo'].forEach((id) => document.getElementById(id).addEventListener('change', dbRender));
+  document.getElementById('fClear').addEventListener('click', () => {
+    document.getElementById('fDate').value = 'all'; document.getElementById('fMarket').value = ''; document.getElementById('fWard').value = '';
+    document.getElementById('fFrom').value = ''; document.getElementById('fTo').value = '';
+    dbRender();
+  });
   document.getElementById('refreshBtn').addEventListener('click', loadDashboard);
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+  // the printed report opens the method notes and re-fits the chart to the page
+  let dbReopen = [];
+  window.addEventListener('beforeprint', () => {
+    dbReopen = [...document.querySelectorAll('#view-dashboard details:not([open])')];
+    dbReopen.forEach((d) => { d.open = true; });
+    if (DBS.chart) DBS.chart.resize();
+  });
+  window.addEventListener('afterprint', () => { dbReopen.forEach((d) => { d.open = false; }); if (DBS.chart) DBS.chart.resize(); });
   loadDashboard();
 </script>
 </body>

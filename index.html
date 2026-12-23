@@ -1071,10 +1071,14 @@
   // ---------- Household Survey: barrier field toggle ----------
   const segregatesSelect = document.getElementById('segregatesSelect');
   const segregationBarrierField = document.getElementById('segregationBarrierField');
-  segregatesSelect.addEventListener('change', (e) => {
-    segregationBarrierField.style.display = e.target.value === 'N' ? 'block' : 'none';
-  });
-  segregationBarrierField.style.display = 'block'; // default select value is N
+  // Always match the box to the current answer: on change, on page load/refresh/back, and after the form is cleared.
+  function syncBarrierField() {
+    segregationBarrierField.style.display = segregatesSelect.value === 'N' ? 'block' : 'none';
+  }
+  segregatesSelect.addEventListener('change', syncBarrierField);
+  segregatesSelect.form.addEventListener('reset', () => setTimeout(syncBarrierField, 0));
+  window.addEventListener('pageshow', syncBarrierField);
+  syncBarrierField();
 
   // ---------- Generic form submit handler ----------
   function wireForm(formId, type, statusId, extra) {

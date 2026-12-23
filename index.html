@@ -484,32 +484,20 @@
         </div>
         <div class="field" id="segregationBarrierField">
           <label>If not segregating, why?</label>
-          <select name="segregationBarrier">
-            <option value="No bins/space">No bins/space</option>
-            <option value="No time">No time</option>
-            <option value="Never taught how">Never taught how</option>
-            <option value="Don't see the point">Don't see the point</option>
-            <option value="Other">Other</option>
-          </select>
+          <div class="checks" data-multi="segregationBarrier"><label><input type="checkbox" name="segregationBarrier" value="No bins/space"> No bins/space</label><label><input type="checkbox" name="segregationBarrier" value="No time"> No time</label><label><input type="checkbox" name="segregationBarrier" value="Never taught how"> Never taught how</label><label><input type="checkbox" name="segregationBarrier" value="Don't see the point"> Don't see the point</label><label><input type="checkbox" name="segregationBarrier" value="Other"> Other – type your answer</label></div>
         </div>
         <div class="field"><label>Existing informal practices</label>
           <input type="text" name="informalPractices" placeholder="e.g. feeds food scraps to livestock, reuses containers">
         </div>
         <div class="field"><label>Primary disposal method</label>
-          <select name="disposalMethod">
-            <option>Open dumping</option><option>Municipal collection</option><option>Burning</option>
-            <option>Home composting</option><option>Buried</option><option>Riverside dumping</option><option>Other</option>
-          </select>
+          <div class="checks" data-multi="disposalMethod" data-need="1"><label><input type="checkbox" name="disposalMethod" value="Open dumping"> Open dumping</label><label><input type="checkbox" name="disposalMethod" value="Municipal collection"> Municipal collection</label><label><input type="checkbox" name="disposalMethod" value="Burning"> Burning</label><label><input type="checkbox" name="disposalMethod" value="Home composting"> Home composting</label><label><input type="checkbox" name="disposalMethod" value="Buried"> Buried</label><label><input type="checkbox" name="disposalMethod" value="Riverside dumping"> Riverside dumping</label><label><input type="checkbox" name="disposalMethod" value="Other"> Other – type your answer</label></div>
         </div>
         <div class="row2">
           <div class="field"><label>Distance to nearest dump point (m)</label><input type="number" name="distanceToDump"></div>
           <div class="field"><label>Awareness of waste issues (1–5)</label><input type="number" name="awareness" min="1" max="5"></div>
         </div>
         <div class="field"><label>Where did their awareness come from?</label>
-          <select name="awarenessSource">
-            <option>None</option><option>School</option><option>Word of mouth</option>
-            <option>Government notice</option><option>Social media</option><option>Other</option>
-          </select>
+          <div class="checks" data-multi="awarenessSource"><label><input type="checkbox" name="awarenessSource" value="None"> None</label><label><input type="checkbox" name="awarenessSource" value="School"> School</label><label><input type="checkbox" name="awarenessSource" value="Word of mouth"> Word of mouth</label><label><input type="checkbox" name="awarenessSource" value="Government notice"> Government notice</label><label><input type="checkbox" name="awarenessSource" value="Social media"> Social media</label><label><input type="checkbox" name="awarenessSource" value="Other"> Other – type your answer</label></div>
         </div>
         <div class="field"><label>Notes</label><textarea name="notes"></textarea></div>
       </div>
@@ -531,7 +519,7 @@
         </div>
         <div class="row2">
           <div class="field"><label>Market</label>
-            <select name="market" required><option value="New Market">New Market</option><option value="Gandhi Market">Gandhi Market</option><option value="Golden Market">Golden Market</option><option value="Other / unsure">Other / unsure</option></select>
+            <select name="market" required><option value="New Market">New Market</option><option value="Gandhi Market">Gandhi Market</option><option value="Golden Market">Golden Market</option><option value="Other / unsure">Other / unsure – type your answer</option></select>
           </div>
           <div class="field"><label>Ward / zone (optional)</label><input type="text" name="wardZone"></div>
         </div>
@@ -575,13 +563,13 @@
           <div class="field"><label>Over what period</label><input type="text" name="quantityPeriod" placeholder="e.g. 1 day, 1 week"></div>
         </div>
         <div class="field"><label>Main waste (tick all that apply)</label>
-          <div class="checks"><label><input type="checkbox" name="mainWaste" value="Wet"> Wet</label><label><input type="checkbox" name="mainWaste" value="Plastic"> Plastic</label><label><input type="checkbox" name="mainWaste" value="Paper/cardboard"> Paper/cardboard</label><label><input type="checkbox" name="mainWaste" value="Carton"> Carton</label><label><input type="checkbox" name="mainWaste" value="Glass"> Glass</label><label><input type="checkbox" name="mainWaste" value="Metal"> Metal</label><label><input type="checkbox" name="mainWaste" value="Textile"> Textile</label><label><input type="checkbox" name="mainWaste" value="Hair"> Hair</label><label><input type="checkbox" name="mainWaste" value="Mixed"> Mixed</label><label><input type="checkbox" name="mainWaste" value="Other"> Other</label></div>
+          <div class="checks"><label><input type="checkbox" name="mainWaste" value="Wet"> Wet</label><label><input type="checkbox" name="mainWaste" value="Plastic"> Plastic</label><label><input type="checkbox" name="mainWaste" value="Paper/cardboard"> Paper/cardboard</label><label><input type="checkbox" name="mainWaste" value="Carton"> Carton</label><label><input type="checkbox" name="mainWaste" value="Glass"> Glass</label><label><input type="checkbox" name="mainWaste" value="Metal"> Metal</label><label><input type="checkbox" name="mainWaste" value="Textile"> Textile</label><label><input type="checkbox" name="mainWaste" value="Hair"> Hair</label><label><input type="checkbox" name="mainWaste" value="Mixed"> Mixed</label><label><input type="checkbox" name="mainWaste" value="Other"> Other – type below</label></div>
         </div>
         <div class="field"><label>Do they segregate?</label>
           <select name="segregation" required><option value="">Choose…</option><option>Fully</option><option>Partly</option><option>No</option></select>
         </div>
         <div class="field"><label>Where does the waste go? (tick all that apply)</label>
-          <div class="checks"><label><input type="checkbox" name="disposal" value="UD&amp;PA"> UD&amp;PA</label><label><input type="checkbox" name="disposal" value="Private"> Private</label><label><input type="checkbox" name="disposal" value="Kabadi"> Kabadi</label><label><input type="checkbox" name="disposal" value="Compost"> Compost</label><label><input type="checkbox" name="disposal" value="Animal feed"> Animal feed</label><label><input type="checkbox" name="disposal" value="Open dump"> Open dump</label><label><input type="checkbox" name="disposal" value="Burning"> Burning</label><label><input type="checkbox" name="disposal" value="River/drain"> River/drain</label><label><input type="checkbox" name="disposal" value="Taken home"> Taken home</label><label><input type="checkbox" name="disposal" value="Other"> Other</label></div>
+          <div class="checks"><label><input type="checkbox" name="disposal" value="UD&amp;PA"> UD&amp;PA</label><label><input type="checkbox" name="disposal" value="Private"> Private</label><label><input type="checkbox" name="disposal" value="Kabadi"> Kabadi</label><label><input type="checkbox" name="disposal" value="Compost"> Compost</label><label><input type="checkbox" name="disposal" value="Animal feed"> Animal feed</label><label><input type="checkbox" name="disposal" value="Open dump"> Open dump</label><label><input type="checkbox" name="disposal" value="Burning"> Burning</label><label><input type="checkbox" name="disposal" value="River/drain"> River/drain</label><label><input type="checkbox" name="disposal" value="Taken home"> Taken home</label><label><input type="checkbox" name="disposal" value="Other"> Other – type below</label></div>
         </div>
         <div class="row2">
           <div class="field"><label>Collection</label>
@@ -780,10 +768,7 @@
           <div class="field"><label>Dry / recyclable waste (kg)</label><input type="number" step="0.1" name="dryRecyclable" required></div>
         </div>
         <div class="field"><label>Disposal method today</label>
-          <select name="disposalMethod">
-            <option>Home composting</option><option>Open dumping</option><option>Municipal collection</option>
-            <option>Burning</option><option>Buried</option><option>Riverside dumping</option><option>Other</option>
-          </select>
+          <div class="checks" data-multi="disposalMethod" data-need="1"><label><input type="checkbox" name="disposalMethod" value="Home composting"> Home composting</label><label><input type="checkbox" name="disposalMethod" value="Open dumping"> Open dumping</label><label><input type="checkbox" name="disposalMethod" value="Municipal collection"> Municipal collection</label><label><input type="checkbox" name="disposalMethod" value="Burning"> Burning</label><label><input type="checkbox" name="disposalMethod" value="Buried"> Buried</label><label><input type="checkbox" name="disposalMethod" value="Riverside dumping"> Riverside dumping</label><label><input type="checkbox" name="disposalMethod" value="Other"> Other – type your answer</label></div>
         </div>
         <div class="field"><label>Notes</label><textarea name="notes"></textarea></div>
         <div class="field"><label>Photo (optional — for authenticity)</label>
@@ -1080,6 +1065,60 @@
   window.addEventListener('pageshow', syncBarrierField);
   syncBarrierField();
 
+
+  // ---------- "Other" choices: show a box to type the real answer ----------
+  // The saved value becomes "Other: <what was typed>". If nothing is typed it stays "Other".
+  (function () {
+    const isOther = (v) => v === 'Other' || v === 'Other / unsure';
+    function makeBox(anchor) {
+      const inp = document.createElement('input');
+      inp.type = 'text'; inp.className = 'other-text'; inp.placeholder = 'Type the answer here';
+      inp.style.display = 'none'; inp.style.marginTop = '6px';
+      anchor.insertAdjacentElement('afterend', inp);
+      return inp;
+    }
+    const boxes = []; // { name, form, kind, el, box }
+    document.querySelectorAll('select').forEach((sel) => {
+      if (![...sel.options].some((o) => isOther(o.value)) || !sel.form) return;
+      const box = makeBox(sel);
+      const sync = () => { const on = isOther(sel.value); box.style.display = on ? 'block' : 'none'; if (!on) box.value = ''; };
+      sel.addEventListener('change', sync);
+      sel.form.addEventListener('reset', () => setTimeout(sync, 0));
+      sync();
+      boxes.push({ name: sel.name, form: sel.form, kind: 'select', el: sel, box });
+    });
+    document.querySelectorAll('input[type=checkbox][value="Other"]').forEach((cb) => {
+      const group = cb.closest('.checks'); if (!group || !cb.form) return;
+      const box = makeBox(group);
+      const sync = () => { box.style.display = cb.checked ? 'block' : 'none'; if (!cb.checked) box.value = ''; };
+      cb.addEventListener('change', sync);
+      cb.form.addEventListener('reset', () => setTimeout(sync, 0));
+      sync();
+      boxes.push({ name: cb.name, form: cb.form, kind: 'check', el: cb, box });
+    });
+    document.querySelectorAll('form').forEach((form) => {
+      form.addEventListener('formdata', (e) => {
+        boxes.filter((b) => b.form === form).forEach((b) => {
+          const typed = b.box.value.replace(/\s+/g, ' ').trim();
+          if (!typed) return;
+          const all = e.formData.getAll(b.name);
+          const out = all.map((v) => (isOther(v) ? v + ': ' + typed : v));
+          e.formData.delete(b.name);
+          out.forEach((v) => e.formData.append(b.name, v));
+        });
+      });
+    });
+  })();
+
+
+  // Awareness source: "None" cannot be combined with other sources.
+  document.querySelectorAll('[data-multi="awarenessSource"]').forEach((g) => {
+    g.addEventListener('change', (e) => {
+      if (!e.target.checked) return;
+      g.querySelectorAll('input').forEach((c) => { if (c !== e.target && ((e.target.value === 'None') || c.value === 'None')) { c.checked = false; c.dispatchEvent(new Event('change')); } });
+    });
+  });
+
   // ---------- Generic form submit handler ----------
   function wireForm(formId, type, statusId, extra) {
     const form = document.getElementById(formId);
@@ -1091,6 +1130,12 @@
         status.textContent = 'Setup needed: paste the Apps Script deployment URL into index.html.';
         return;
       }
+      const needy = [...form.querySelectorAll('[data-need]')].find((g) => !g.querySelector('input:checked'));
+      if (needy) {
+        status.className = 'status err';
+        status.textContent = 'Please tick at least one option for "' + (needy.closest('.field').querySelector('label').textContent.trim()) + '".';
+        return;
+      }
       const btn = form.querySelector('button[type="submit"]');
       btn.disabled = true;
       const originalText = btn.textContent;
@@ -1099,6 +1144,11 @@
       const fd = new FormData(form);
       const payload = { type };
       fd.forEach((v, k) => payload[k] = v);
+      // fields that allow several choices are saved as "A; B; C"
+      form.querySelectorAll('[data-multi]').forEach((g) => {
+        const n = g.dataset.multi; payload[n] = fd.getAll(n).join('; ');
+        if (n === 'awarenessSource' && !payload[n]) payload[n] = 'None';
+      });
       if (extra) Object.assign(payload, extra(fd));
 
       try {
